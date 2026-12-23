@@ -30,11 +30,11 @@ In this task, you will prepare your development environment for working with Azu
 
     ![06](media/New-image50.png)
 
-1. Select the **file (1)** option on the top left of the screen, from the pane options, select **Open Folder (2)**. navigate to **C:\AllFiles\dp-420-cosmos-db-dev**.
+1. Select the **file (1)** option on the top left of the screen, from the pane options, select **Open Folder (2)**. navigate to **C:\AllFiles\dp-420-cosmos-db-dev-main**.
 
      ![06](media/New-image51.png)
 
-1. Navigate to **C:\AllFiles\dp-420-cosmos-db-dev** select **dp-420-cosmos-db-dev** and click on **Select Folder**.
+1. Navigate to **C:\AllFiles\dp-420-cosmos-db-dev-main** select **dp-420-cosmos-db-dev-main** and click on **Select Folder**.
 
     ![06](media/New-image54.png)
 
@@ -58,7 +58,7 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
     ![06](media/New-image3.png)
 
-1. Specify the following settings, leaving all remaining settings to their default values and select **Review + create (10)**:
+1. Specify the following settings, leaving all remaining settings to their default values and select **Review + create (9)**:
 
     | **Setting**         | **Value** |
     | --------------------|--------------------------------------------------- |
@@ -66,6 +66,7 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
     | **Subscription**    | *Your existing Azure subscription* (2) |
     | **Resource group**  | *Select an existing Cosmosdb-<inject key="DeploymentID" enableCopy="false"/>* (3) |
     | **Account Name**    | *sql-<inject key="DeploymentID" enableCopy="false"/>* (4) |
+    | **Availability Zones** | *Leave the default value (Enable)* |
     | **Location**        | *Choose the default region* (5) |
     | **Capacity mode**   | *Provisioned throughput* (6) |
     | **Apply Free Tier Discount** | *Do Not Apply* (7) |
@@ -82,6 +83,10 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 1. Once deployment is completed, select **Go to resources**. 
 
     ![06](media/New-image6.png)
+
+1. In the **Azure Cosmos DB account**, expand **Settings (1)** from the left menu and select **Networking (2)**. Under **Public network access**, select **All networks (3)**, and then select **Save (4)**. Wait for the update to finish.
+
+    >**Note**: New accounts default to **Selected networks** with no network allowed, so the SDK calls in this lab fail with **403 Forbidden** until public network access is set to **All networks**.
 
 1. In the **Azure Cosmos DB account**, expand **Settings (1)** from the left menu, then select **Keys (2)**.
 
@@ -137,7 +142,7 @@ The .NET CLI includes an [add package] [docs.microsoft.com/dotnet/core/tools/dot
 
       >**Note**: This command will open the terminal with the starting directory already set to the **04-sdk-connect** folder.
 
-1. Add the [Microsoft.Azure.Cosmos] [nuget.org/packages/microsoft.azure.cosmos/3.22.1] package from NuGet using the following command:
+1. Add the [Microsoft.Azure.Cosmos] [nuget.org/packages/microsoft.azure.cosmos] package from NuGet using the following command:
 
       ```
       dotnet add package Microsoft.Azure.Cosmos --version 3.*
