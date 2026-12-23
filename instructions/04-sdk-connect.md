@@ -88,6 +88,8 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
     >**Note**: New accounts default to **Selected networks** with no network allowed, so the SDK calls in this lab fail with **403 Forbidden** until public network access is set to **All networks**.
 
+    ![06](media/Networking-all-networks.png)
+
 1. In the **Azure Cosmos DB account**, expand **Settings (1)** from the left menu, then select **Keys (2)**.
 
     ![06](media/L2E1T1S8.png)
