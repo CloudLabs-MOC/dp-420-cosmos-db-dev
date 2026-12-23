@@ -53,17 +53,17 @@ The **Microsoft.Azure.Cosmos** library has already been pre-installed in the .NE
 
     ![Visual Studio Code Icon](./media/vscode1.jpg)
 
-1. Select the **file (1)** option on the top left of the screen, from the pane options, select **Open Folder (2)**. navigate to **C:\AllFiles\dp-420-cosmos-db-dev**.
+1. Select the **file (1)** option on the top left of the screen, from the pane options, select **Open Folder (2)**. navigate to **C:\AllFiles\dp-420-cosmos-db-dev-main**.
 
     ![06](media/New-image51.png)
 
-1. Navigate to **C:\AllFiles\dp-420-cosmos-db-dev** select **dp-420-cosmos-db-dev** and click on **Select Folder**.
+1. Navigate to **C:\AllFiles\dp-420-cosmos-db-dev-main** select **dp-420-cosmos-db-dev-main** and click on **Select Folder**.
 
     ![06](media/New-image54.png)
 
 1. Select the folder **05-sdk-offline** and click on Select Folder.
 
-1. In **Visual Studio Code**, in the **05-sdk-offline (1)** folder open the empty **script.cs (2)** code file.
+1. In **Visual Studio Code**, in the **05-sdk-offline (1)** folder open the **script.cs (2)** code file. It already contains starter code with a **connectionString** placeholder.
 
     ![06](media/DB32.png)
 
@@ -160,7 +160,7 @@ In this task, you will expand the previous script to create a new container call
 
 Creating a new container is similar to the pattern used to create a new database. The code you learn here will be relevant whether or not you create resources in the cloud or in the emulator, you simply need to change the connection string. You will expand the script file further to create a new container along with the database.
 
-1. In **Visual Studio Code**, in the **05-sdk-offline (1)** folder open the empty **script.cs (2)** code file.
+1. In **Visual Studio Code**, in the **05-sdk-offline (1)** folder open the **script.cs (2)** code file that you updated earlier in this lab.
 
     ![06](media/DB32.png)
 
@@ -180,7 +180,7 @@ Creating a new container is similar to the pattern used to create a new database
   
     ```
     using System;
-    using Microsoft.Azure.Cosmos;;
+    using Microsoft.Azure.Cosmos;
     
     string connectionString = "AccountEndpoint=https://localhost:8081/;AccountKey=C2y6yDjf5/R+ob0N8A7Cgv30VRDJIWEHLM+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==";
     
