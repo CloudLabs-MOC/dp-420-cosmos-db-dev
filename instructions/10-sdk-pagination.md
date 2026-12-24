@@ -176,7 +176,7 @@ When processing query results, you must make sure your code progresses through a
 
     Database database = await client.CreateDatabaseIfNotExistsAsync("cosmicworks");
 
-    Container container = await database.CreateContainerIfNotExistsAsync("products", "/categoryId");
+    Container container = await database.CreateContainerIfNotExistsAsync("products", "/category/name");
 
     string sql = "SELECT p.id, p.name, p.price FROM products p ";
     QueryDefinition query = new (sql);

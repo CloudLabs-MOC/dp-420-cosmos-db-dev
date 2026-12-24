@@ -193,7 +193,7 @@ You will now use a feed iterator to create a simple loop over paginated results 
 
      >**Note**: For example, if your key is: **fDR2ci9QgkdkvERTQ==**, then the C# statement would be: **string key = "fDR2ci9QgkdkvERTQ==";**.
 
-1. Remove the `12` th line, `Container container = await database.CreateContainerIfNotExistsAsync("products", "/categoryId");`.
+1. Remove the `12` th line, `Container container = await database.CreateContainerIfNotExistsAsync("products", "/category/name");`.
 
     ![06](media/c22.png) 
 
@@ -251,7 +251,7 @@ You will now use a feed iterator to create a simple loop over paginated results 
 
     Database database = await client.CreateDatabaseIfNotExistsAsync("cosmicworks");
 
-    Container container = await database.CreateContainerIfNotExistsAsync("products", "/categoryId");
+    Container container = database.GetContainer("products");
 
     string sql = "SELECT * FROM products p";
     QueryDefinition query = new (sql);

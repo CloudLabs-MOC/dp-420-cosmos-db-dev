@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.Azure.Cosmos;
 
 string endpoint = "<cosmos-endpoint>";
@@ -9,4 +9,4 @@ CosmosClient client = new CosmosClient(endpoint, key);
 
 Database database = await client.CreateDatabaseIfNotExistsAsync("cosmicworks");
 
-Container container = await database.CreateContainerIfNotExistsAsync("products", "/categoryId");
+Container container = await database.CreateContainerIfNotExistsAsync("products", "/category/name");
