@@ -11,9 +11,9 @@ The Azure Cosmos DB trigger for Azure Functions is implemented using a change fe
 In this lab, you will complete the following tasks:
 - Task 1: Create an Azure Cosmos DB for NoSQL account
 - Task 2: Create Application Insight
-- Task 3: Create an Azure Function app and Azure Cosmos DB-triggered function
-- Task 4: Implement function code in .NET
-- Task 5: Seed your Azure Cosmos DB for NoSQL account with sample data
+- Task 3: Create an Azure Function app for the .NET 10 isolated worker
+- Task 4: Build and run the Azure Cosmos DB-triggered function
+- Task 5: Seed your Azure Cosmos DB for NoSQL account and observe the function
 
 ## Architecture Diagram
 
@@ -301,18 +301,11 @@ In this task, you'll build the Azure Cosmos DB-triggered function locally as a c
 
     > &#128221; You may see a message about the storage emulator (**AzureWebJobsStorage**). It doesn't affect the Azure Cosmos DB trigger in this lab.
 
-## Task 5: Seed your Azure Cosmos DB for NoSQL account with sample data
+## Task 5: Seed your Azure Cosmos DB for NoSQL account and observe the function
 
-In this task, You will use a command-line utility that creates a **cosmicworks** database and a **products** container. The tool will then create a set of items that you will observe using the change feed processor running in your terminal window.
+In this task, you will use a command-line utility that creates a **cosmicworks** database and a **products** container. The tool will then create a set of items that your running function will detect through the change feed.
 
-1. Start Visual Studio Code (the program icon is pinned to the Desktop).
-
-   ![Visual Studio Code Icon](./media/vscode1.jpg)
-
-1. In **Visual Studio Code**, open the **Terminal** menu by selecting **... (ellipses) (1)** > **Terminal (2)** > **New Terminal (3)** to open a new terminal with your existing instance.
-
-    ![06](media/terminal.png)
-
+1. In **Visual Studio Code**, keep the first terminal running **func start** from the previous task, then open a **second terminal** by selecting the **+** icon in the terminal panel.
 1. Install the [cosmicworks][nuget.org/packages/cosmicworks] command-line tool for global use on your machine.
 
     ```
@@ -337,19 +330,22 @@ In this task, You will use a command-line utility that creates a **cosmicworks**
 
 
 
-1. Paste the value in the terminal.    
-
-    ![06](media/c38.png)
-
     >**Note:** You may encounter a partition key error while running this command. This typically occurs because the products container already exists with a different partition key configuration.
 
     - If you receive this error, you can ignore it. However, to resolve it completely, delete the existing products container and rerun the command. After deleting the container, the command will execute successfully without any errors.
 
 1. Wait for the **cosmicworks** command to finish populating the account with a database, container, and items.
 
-1. Close the integrated terminal.
+1. Switch back to the terminal that is running the function host. After a few seconds, observe the log output. The function logs the number of items in each batch and the **id** of every item that was created:
 
-1. Close your web browser window or tab.
+    ```
+    # Modified Items:    <count>
+    Detected Operation:  <item id>
+    ```
+
+    > &#128221; The seeding tool inserts the products in several batches, so you will see more than one **# Modified Items** line.
+
+1. Press **Ctrl+C** in the function host terminal to stop the function, and then close both terminals.
 
 ## Summary 
 
@@ -361,8 +357,8 @@ In this lab, you accomplished the following tasks:
 
 - Created an Azure Cosmos DB for NoSQL account.
 - Created an Application Insights resource for monitoring and diagnostics.
-- Created an Azure Function App and configured an Azure Cosmos DB-triggered function.
-- Implemented the Azure Function code using .NET.
+- Created an Azure Function App for the .NET 10 isolated worker model.
+- Built and ran an Azure Cosmos DB-triggered function as a compiled .NET 10 isolated worker project.
 - Seeded the Azure Cosmos DB for NoSQL account with sample data to trigger and validate the function.
 
 
