@@ -247,13 +247,15 @@ In this task, you'll build the Azure Cosmos DB-triggered function locally as a c
 
 1. In **Visual Studio Code**, open a new terminal by selecting **... (ellipses) (1)** > **Terminal (2)** > **New Terminal (3)**.
 
-1. Install the **.NET 10 SDK** (the lab VM ships with an older SDK) and the Azure Functions Core Tools:
+1. Install the **.NET 10 SDK** (the lab VM ships with an older SDK), upgrade the **Azure Functions Core Tools**, and install **Azurite**, the local storage emulator that the Functions host uses for its own state:
 
     ```
-    __INSTALL__
+    choco install dotnet-10.0-sdk -y
+    choco upgrade azure-functions-core-tools -y
+    npm install -g azurite
     ```
 
-    > **Note:** Close and re-open the terminal after the installation so the new tools are picked up.
+    > **Note:** The installation can take several minutes. Close all terminals and open a new one after it finishes so the new tools are picked up.
 
 1. In the **Explorer** pane, open the **14-functions-isolated** folder and review these files:
 
@@ -290,22 +292,27 @@ In this task, you'll build the Azure Cosmos DB-triggered function locally as a c
     }
     ```
 
-1. In the terminal, move to the project folder and start the function host:
+1. In the terminal, start **Azurite** and leave it running. Then open a **second terminal** by selecting the **+** icon in the terminal panel:
+
+    ```
+    azurite --silent --location C:\azurite
+    ```
+
+1. In the second terminal, move to the project folder and start the function host:
 
     ```
     cd C:\AllFiles\dp-420-cosmos-db-dev-main\14-functions-isolated
     func start
     ```
 
-1. Wait until the output lists **ItemsListener: cosmosDBTrigger** under **Functions**. Leave this terminal running. You will generate items in the next task and come back to observe the output.
+1. Wait until the output lists **ItemsListener: cosmosDBTrigger** under **Functions** and shows **Job host started**. Leave both terminals running. You will generate items in the next task and come back to observe the output.
 
-    > &#128221; You may see a message about the storage emulator (**AzureWebJobsStorage**). It doesn't affect the Azure Cosmos DB trigger in this lab.
-
+    > &#128221; The first start takes a minute because the project is built and the Azure Cosmos DB extension is loaded.
 ## Task 5: Seed your Azure Cosmos DB for NoSQL account and observe the function
 
 In this task, you will use a command-line utility that creates a **cosmicworks** database and a **products** container. The tool will then create a set of items that your running function will detect through the change feed.
 
-1. In **Visual Studio Code**, keep the first terminal running **func start** from the previous task, then open a **second terminal** by selecting the **+** icon in the terminal panel.
+1. In **Visual Studio Code**, keep the terminals running **Azurite** and **func start** from the previous task, then open a **third terminal** by selecting the **+** icon in the terminal panel.
 1. Install the [cosmicworks][nuget.org/packages/cosmicworks] command-line tool for global use on your machine.
 
     ```
@@ -336,7 +343,7 @@ In this task, you will use a command-line utility that creates a **cosmicworks**
 
 1. Wait for the **cosmicworks** command to finish populating the account with a database, container, and items.
 
-1. Switch back to the terminal that is running the function host. After a few seconds, observe the log output. The function logs the number of items in each batch and the **id** of every item that was created:
+1. Switch back to the terminal that is running the function host (**func start**). After a few seconds, observe the log output. The function logs the number of items in each batch and the **id** of every item that was created:
 
     ```
     # Modified Items:    <count>
@@ -345,7 +352,7 @@ In this task, you will use a command-line utility that creates a **cosmicworks**
 
     > &#128221; The seeding tool inserts the products in several batches, so you will see more than one **# Modified Items** line.
 
-1. Press **Ctrl+C** in the function host terminal to stop the function, and then close both terminals.
+1. Press **Ctrl+C** in the function host terminal and in the Azurite terminal to stop them, and then close all terminals.
 
 ## Summary 
 
