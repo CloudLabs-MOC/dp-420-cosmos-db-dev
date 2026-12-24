@@ -202,91 +202,37 @@ In this task, you'll set up Azure Application Insights to monitor your Azure Fun
     
     <validation step="d6eb6de3-1d82-40ff-a083-c08a5887fd64" />
 
-## Task 3: Create an Azure Function app and Azure Cosmos DB-triggered function
+## Task 3: Create an Azure Function app for the .NET 10 isolated worker
 
-In this task, you'll create an Azure Function app with a Cosmos DB-triggered function. First, you'll set up the Function app in the Azure portal by specifying necessary configurations. After deployment, you'll create a new function using the Azure Cosmos DB trigger template, linking it to your Cosmos DB account and specifying the database and container details. This allows the function to respond to changes in the Cosmos DB container.
+In this task, you'll create an Azure Function app that runs the **.NET 10 (LTS) isolated worker** model. The older in-process model reached end of support on November 10, 2026, so Azure Functions apps now run your code in a separate worker process that you build and deploy as a compiled project. You'll set up the Function app in the Azure portal and give it the connection string for your Azure Cosmos DB account.
 
 1. Select **+ Create a resource** on Azure portal home page.
 
-     ![06](media/New-image95.png)
-   
-1. Search for **Functions** and select **Function app**. then select a **Function app** on market place page.
+1. Search for **Functions** and select **Function app**, then select **Function App** on the marketplace page and click on **Create**.
 
-    ![06](media/New-image96.png)
+1. On the **Select a hosting option** page, select **Flex Consumption** or **App Service** (whichever is available in your region) and then click **Select**.
 
-    ![06](media/New-image97.png)
-
-1. On the **Function App** page click on **Create**.
-
-    ![06](media/New-image98.png)
-
-1. On the **Select a hosting option** page, select **App service (1)** and then **Select (2)**.    
-
-    ![06](media/c33.png)
-   
-1. Specify the following settings, leaving all remaining settings to their default values and then select **Review + Create (8)**.
+1. Specify the following settings, leaving all remaining settings to their default values and then select **Review + Create**.
 
     | **Setting** | **Value** |
     | :--- | :--- |
-    | **Subscription** | *Your existing Azure subscription* **(1)** |
-    | **Resource group** | *Select an existing or create a new resource group* **(2)** |
-    | **Name** | **functionapp-<inject key="DeploymentID" enableCopy="false"/> (3)** |
-    | **Publish** | **Code (4)** |
-    | **Runtime stack** | **.NET (5)** |
-    | **Version** | **8 (LTS) in-process model (6)** |
-    | **Region** | *Choose any available region* **(7)** |
+    | **Subscription** | *Your existing Azure subscription* |
+    | **Resource group** | *Select an existing or create a new resource group* |
+    | **Name** | **functionapp-<inject key="DeploymentID" enableCopy="false"/>** |
+    | **Publish** | **Code** |
+    | **Runtime stack** | **.NET** |
+    | **Version** | **10 (LTS), isolated worker model** |
+    | **Region** | *Choose any available region* |
 
-    ![06](media/c34.png)
+    > **Note:** The **in-process** model is no longer offered. Make sure the version you select says **isolated worker model**.
 
-1. Then select **Create**:    
-
-    ![06](media/CDB36.png)
-
-1. Wait for the deployment task to complete before continuing with this task.
+1. Then select **Create** and wait for the deployment task to complete before continuing with this task.
 
 1. Select **Go to resource**, to navigate to the newly created **Azure Functions** account resource.
 
-1. Navigate to the **Functions (1)** pane. In the **Functions** pane, select **Create in Azure Portal (2)**.
+1. Under **Settings (1)**, select **Environment variables (2)**, and then select **+ Add (3)**. Add an application setting named **CosmosDBConnection** with the **Primary Connection String** value you copied in Task 1 as its value, then click **Apply**, and **Apply** and **Confirm** on the next page.
 
-    ![06](media/M9E1T3S9.png)
-
-      > **Note:** If you do not see the **Create in Azure Portal** option in the **Functions** pane, update the **FUNCTIONS_WORKER_RUNTIME** application setting by following these steps:
-
-      -  Under **Settings (1)**, select **Environment variables (2)** and locate the **FUNCTIONS_WORKER_RUNTIME (3)** application setting.
-
-         ![Update Environment Variable](media/CDB37.png)
-
-      -  Open the **FUNCTIONS_WORKER_RUNTIME** setting, click the **Show value (1)** icon, verify that the **Value (2)** is set to **dotnet**, and then click **Apply (3)**.
-
-          ![Verify FUNCTIONS_WORKER_RUNTIME](media/CDB38.png)
-
-      - On the **App settings** page, click **Apply** to save the configuration changes.
-
-         ![Apply App Settings](media/CDB39.png)
-
-      - When prompted with the **Save changes** confirmation dialog, click **Confirm**. Wait for the Function App to restart, then refresh the **Functions** page and verify that the **Create in Azure Portal** option is available.
-
-         ![Confirm Changes](media/CDB40.png)
-
-1. In the **Create function** popup on the **Select a template** tab choose **Azure Cosmos DB trigger (1)** and click on **Next (2)**.
-
-    ![06](media/New-image104.png)
-   
-1. In the **Create function** popup, on the **Template details** tab create a new function with the following settings, leaving all remaining settings to their default values and select **Create (11)**:
-
-    | **Setting** | **Value** |
-    | :--- | :--- |
-    | **Select a template** | *Azure Cosmos DB trigger* **(1)** |
-    | **Function Name** | *``ItemsListener``* **(2)** |
-    | **Cosmos DB account connection** | Select **New (3)** &vert; Select **Azure Cosmos DB Account (4)** &vert; Select the Azure Cosmos DB account you created earlier **(5)** |
-    | **Database name** | *``cosmicworks``* **(7)** |
-    | **Container name** | *``products``* **(8)** |
-    | **Container name for leases** | *``productslease``* **(9)** |
-    | **Create lease container if it does not exist** | *No* **(10)** |
-
-    ![06](media/New-image105.png)
-
-    ![06](media/New-image106.png)
+    > **Note:** The Azure Cosmos DB trigger in the function project reads its connection from the **CosmosDBConnection** setting, both locally (in **local.settings.json**) and in Azure.
 
 > **Congratulations** on completing the task! Now, it's time to validate it. Here are the steps:
 > - Hit the Validate button for the corresponding task. If you receive a success message, you can proceed to the next task. 
@@ -295,96 +241,65 @@ In this task, you'll create an Azure Function app with a Cosmos DB-triggered fun
     
 <validation step="3d866562-569f-41c5-8f1c-286e16e92767" />
 
-## Task 4: Implement function code in .NET
+## Task 4: Build and run the Azure Cosmos DB-triggered function (.NET 10 isolated worker)
 
-In this task, you'll implement the Azure Cosmos DB-triggered function by editing the run.csx script in the Azure portal. You'll reference necessary libraries, create a Run method to log the count of modified items, and iterate through each item to log its unique identifier. After saving the code, you'll connect to the streaming logs to observe the output when items are generated in the Cosmos DB container.
+In this task, you'll build the Azure Cosmos DB-triggered function locally as a compiled **.NET 10 isolated worker** project. The function receives a batch of your own **Product** type (**IReadOnlyList\<Product\>**, not the retired **Document** class) from the change feed, logs the number of modified items, and logs the **id** of each one. You'll run it locally with Azure Functions Core Tools against your Azure Cosmos DB account.
 
-The function you created earlier is a C# script that is edited in-portal. You will now use the portal to write a short function to output the unique identifier of any item inserted or updated in the container.
+1. In **Visual Studio Code**, open a new terminal by selecting **... (ellipses) (1)** > **Terminal (2)** > **New Terminal (3)**.
 
-1. In the **ItemsListener** &vert; **Function** pane, navigate to the **Code + Test** pane.
-
-1. In the editor for the **run.csx** script, delete the contents of the editor area.
-
-1. In the editor area, reference the **Microsoft.Azure.DocumentDB.Core** library:
+1. Install the **.NET 10 SDK** (the lab VM ships with an older SDK) and the Azure Functions Core Tools:
 
     ```
-    #r "Microsoft.Azure.DocumentDB.Core"
+    __INSTALL__
     ```
 
-1. Add using blocks for the **System**, **System.Collections.Generic**, and [Microsoft.Azure.Documents] [learn.microsoft.com/dotnet/api/microsoft.azure.documents] namespaces:
+    > **Note:** Close and re-open the terminal after the installation so the new tools are picked up.
+
+1. In the **Explorer** pane, open the **14-functions-isolated** folder and review these files:
+
+    - **ItemsListener.csproj**: targets **net10.0** and references **Microsoft.Azure.Functions.Worker** and the **Microsoft.Azure.Functions.Worker.Extensions.CosmosDB** 4.x extension.
+    - **Product.cs**: the **Product** type that the trigger deserializes each item into.
+    - **ItemsListener.cs**: the function with the **CosmosDBTrigger**.
+    - **local.settings.json**: the local application settings.
+
+1. Open **local.settings.json** and replace **\<cosmos-connection-string\>** with the **Primary Connection String** you copied in Task 1, then save the file.
 
     ```
-    using System;
-    using System.Collections.Generic;
-    using Microsoft.Azure.Documents;
+    "CosmosDBConnection": "<cosmos-connection-string>"
     ```
 
-1. Create a new static method named **Run** that has two parameters:
-
-    - A parameter named **input** of type **IReadOnlyList\<\>** with a generic type of [Document][learn.microsoft.com/dotnet/api/microsoft.azure.documents.document].
-
-    - A parameter named **log** of type **ILogger**.
-
-       ```
-       public static void Run(IReadOnlyList<Document> input, ILogger log)
-       {
-       }
-       ```
-
-1. Within the **Run** method, invoke the **LogInformation** method of the **log** variable passing in a string that calculates the count of items in the current batch:
+1. Open **ItemsListener.cs** and observe the trigger. It uses the 4.x attribute names **Connection**, **containerName** and **LeaseContainerName**, and binds the batch to **IReadOnlyList\<Product\>**:
 
     ```
-    log.LogInformation($"# Modified Items:\t{input?.Count ?? 0}"); 
-    ```
-
-1. Still within the **Run** method, create a foreach loop that iterates over the **input** variable using the variable **item** to represent an instance of type **Document**:
-
-    ```
-    foreach(Document item in input)
+    [Function("ItemsListener")]
+    public void Run(
+        [CosmosDBTrigger(
+            databaseName: "cosmicworks",
+            containerName: "products",
+            Connection = "CosmosDBConnection",
+            LeaseContainerName = "productslease",
+            CreateLeaseContainerIfNotExists = true)]
+        IReadOnlyList<Product> input)
     {
-    }
-    ```
+        _logger.LogInformation("# Modified Items:\t{Count}", input?.Count ?? 0);
 
-1. Within the foreach loop of the **Run** method, invoke the **LogInformation** method of the **log** variable passing in a string that prints the [Id][learn.microsoft.com/dotnet/api/microsoft.azure.documents.resource.id] property of the **item** variable:
-
-    ```
-    log.LogInformation($"Detected Operation:\t{item.Id}");
-    ```
-
-1. Once you are done, your code file should now include:
-  
-    ```
-    #r "Microsoft.Azure.DocumentDB.Core"
-    
-    using System;
-    using System.Collections.Generic;
-    using Microsoft.Azure.Documents;
-    
-    public static void Run(IReadOnlyList<Document> input, ILogger log)
-    {
-        log.LogInformation($"# Modified Items:\t{input?.Count ?? 0}");
-    
-        foreach(Document item in input)
+        foreach (Product item in input)
         {
-            log.LogInformation($"Detected Operation:\t{item.Id}");
+            _logger.LogInformation("Detected Operation:\t{Id}", item.Id);
         }
     }
     ```
-      ![06](media/c36.png)    
 
-1. Expand the **Logs** section to connect to the streaming logs for the current function.
+1. In the terminal, move to the project folder and start the function host:
 
-    > &#128161; It can take a couple of seconds to connect to the streaming log service. You will see a message in the log output once you are connected.
+    ```
+    cd C:\AllFiles\dp-420-cosmos-db-dev-main\14-functions-isolated
+    func start
+    ```
 
-1. **Save** the current function code.
+1. Wait until the output lists **ItemsListener: cosmosDBTrigger** under **Functions**. Leave this terminal running. You will generate items in the next task and come back to observe the output.
 
-1. Observe the result of the C# code compilation. You should expect to see a **Compilation succeeded** message at the end of the log output.
-
-    > &#128221; You may see warning messages in the log output. These warnings will not impact this lab.
-
-1. **Maximize** the log section to expand the output window to fill the maximum available space.
-
-    > &#128221; You will use another tool to generate items in your Azure Cosmos DB for NoSQL container. Once you generate the items, you will return to this browser window to observe the output. Do not close the browser window prematurely.
+    > &#128221; You may see a message about the storage emulator (**AzureWebJobsStorage**). It doesn't affect the Azure Cosmos DB trigger in this lab.
 
 ## Task 5: Seed your Azure Cosmos DB for NoSQL account with sample data
 
