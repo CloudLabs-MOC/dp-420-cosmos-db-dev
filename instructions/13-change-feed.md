@@ -152,7 +152,7 @@ The **Microsoft.Azure.Cosmos.Container** class ships with a series of methods to
     Container leaseContainer = client.GetContainer("cosmicworks", "productslease");
     ```
 
-1. Create a new delegate variable named **handleChanges** of type [ChangesHandler<>][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.changefeedhandler-1] using an empty asynchronous anonymous function that has two input parameters:
+1. Create a new delegate variable named **handleChanges** of type [ChangesHandler<>][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.changefeedhandler-1] using an empty asynchronous anonymous function that has two input parameters:
 
     1. A parameter named **changes** of type **IReadOnlyCollection\<Product\>**.
 
@@ -186,7 +186,7 @@ The **Microsoft.Azure.Cosmos.Container** class ships with a series of methods to
     await Console.Out.WriteLineAsync($"Detected Operation:\t[{product.id}]\t{product.name}");
     ```
 
-1. Outside of the foreach loop and anonymous function, create a new variable named **builder** that stores the result of invoking [GetChangeFeedProcessorBuilder<>][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.getchangefeedprocessorbuilder] on the **sourceContainer** variable using the following parameters:
+1. Outside of the foreach loop and anonymous function, create a new variable named **builder** that stores the result of invoking [GetChangeFeedProcessorBuilder<>][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.getchangefeedprocessorbuilder] on the **sourceContainer** variable using the following parameters:
 
     | **Parameter** | **Value** |
     | --- | --- |
@@ -200,7 +200,7 @@ The **Microsoft.Azure.Cosmos.Container** class ships with a series of methods to
     );
     ```
 
-1. Invoke the [WithInstanceName][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessorbuilder.withinstancename] method with a parameter of **consoleApp**, the [WithLeaseContainer][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessorbuilder.withleasecontainer] method with a parameter of **leaseContainer**, and the [Build][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessorbuilder.build] method fluently on the **builder** variable storing the result in a variable named **processor** of type [ChangeFeedProcessor][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessor]:
+1. Invoke the [WithInstanceName][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessorbuilder.withinstancename] method with a parameter of **consoleApp**, the [WithLeaseContainer][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessorbuilder.withleasecontainer] method with a parameter of **leaseContainer**, and the [Build][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessorbuilder.build] method fluently on the **builder** variable storing the result in a variable named **processor** of type [ChangeFeedProcessor][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessor]:
 
     ```
     ChangeFeedProcessor processor = builder
@@ -209,7 +209,7 @@ The **Microsoft.Azure.Cosmos.Container** class ships with a series of methods to
         .Build();
     ```
 
-1. Asynchronously invoke the [StartAsync][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessor.startasync] of the **processor** variable:
+1. Asynchronously invoke the [StartAsync][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessor.startasync] of the **processor** variable:
 
     ```
     await processor.StartAsync();
@@ -223,7 +223,7 @@ The **Microsoft.Azure.Cosmos.Container** class ships with a series of methods to
     Console.ReadKey();  
     ```
 
-1. Asynchronously invoke the [StopAsync][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessor.stopasync] of the **processor** variable:
+1. Asynchronously invoke the [StopAsync][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessor.stopasync] of the **processor** variable:
 
     ```
     await processor.StopAsync();
@@ -277,7 +277,7 @@ The **Microsoft.Azure.Cosmos.Container** class ships with a series of methods to
 
 1. In **Visual Studio Code**, open the context menu for the **13-change-feed** folder and then select **Open in Integrated Terminal** to open a new terminal instance.
 
-1. Build and run the project using the [dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run] command:
+1. Build and run the project using the [dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run] command:
 
     ```
     dotnet run

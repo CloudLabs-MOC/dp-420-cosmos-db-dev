@@ -139,7 +139,7 @@ We'll create a webapp that will connect to the Azure Cosmos DB account and creat
 
 ### Task 5: Import the multiple missing libraries into the .NET script
 
-The .NET CLI includes an [add package][docs.microsoft.com/dotnet/core/tools/dotnet-add-package] command to import packages from a pre-configured package feed. A .NET installation uses NuGet as its default package feed.
+The .NET CLI includes an [add package][learn.microsoft.com/dotnet/core/tools/dotnet-add-package] command to import packages from a pre-configured package feed. A .NET installation uses NuGet as its default package feed.
 
 1. If you have not done so, in **Visual Studio Code**, in the **Explorer** pane, browse to the **28-key-vault** folder.
 
@@ -147,10 +147,10 @@ The .NET CLI includes an [add package][docs.microsoft.com/dotnet/core/tools/dotn
 
     > &#128221; This command will open the terminal with the starting directory already set to the **28-key-vault** folder.
 
-1. Add the [Microsoft.Azure.Cosmos][nuget.org/packages/microsoft.azure.cosmos/3.22.1] package from NuGet using the following command:
+1. Add the [Microsoft.Azure.Cosmos][nuget.org/packages/microsoft.azure.cosmos/3.65.0] package from NuGet using the following command:
 
     ```
-    dotnet add package Microsoft.Azure.Cosmos --version 3.22.1
+    dotnet add package Microsoft.Azure.Cosmos --version 3.65.0
     ```
 
 1. Add the [Newtonsoft.Json][nuget.org/packages/Newtonsoft.Json/13.0.1] package from NuGet using the following command:

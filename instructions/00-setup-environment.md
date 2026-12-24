@@ -56,11 +56,11 @@ Ideally, you should complete these labs in a hosted lab environment. If you want
 
 ### Azure Cosmos DB Emulator
 
-1. Download and install from [docs.microsoft.com/azure/cosmos-db/local-emulator].
+1. Download and install from [learn.microsoft.com/azure/cosmos-db/local-emulator].
     - Use the default options in the installer.
 
 [code.visualstudio.com/download]: https://code.visualstudio.com/download
-[docs.microsoft.com/azure/cosmos-db/local-emulator]: https://docs.microsoft.com/azure/cosmos-db/local-emulator#download-the-emulator
+[learn.microsoft.com/azure/cosmos-db/local-emulator]: https://learn.microsoft.com/azure/cosmos-db/local-emulator#download-the-emulator
 [dotnet.microsoft.com/download/dotnet/6.0]: https://dotnet.microsoft.com/download/dotnet/6.0
 [git-scm.com/downloads]: https://git-scm.com/downloads
 [github.com/microsoft/terminal/releases]: https://github.com/microsoft/terminal/releases/latest

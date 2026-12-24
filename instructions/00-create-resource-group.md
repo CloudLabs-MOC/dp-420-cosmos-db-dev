@@ -6,7 +6,7 @@ lab:
 
 # Create Azure resource group for lab
 
-Before completing this lab, you should create a new [resource group][docs.microsoft.com/azure/azure-resource-manager/management/manage-resource-groups-portal] to place the newly deployed Azure resource into.
+Before completing this lab, you should create a new [resource group][learn.microsoft.com/azure/azure-resource-manager/management/manage-resource-groups-portal] to place the newly deployed Azure resource into.
 
 1. In a new web browser window or tab, navigate to the Azure portal (``portal.azure.com``).
 
@@ -28,4 +28,4 @@ Before completing this lab, you should create a new [resource group][docs.micros
 
 1. Wait for the deployment task to complete before continuing with this task.
 
-[docs.microsoft.com/azure/azure-resource-manager/management/manage-resource-groups-portal]: https://docs.microsoft.com/azure/azure-resource-manager/management/manage-resource-groups-portal
+[learn.microsoft.com/azure/azure-resource-manager/management/manage-resource-groups-portal]: https://learn.microsoft.com/azure/azure-resource-manager/management/manage-resource-groups-portal

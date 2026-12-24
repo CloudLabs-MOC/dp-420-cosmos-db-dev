@@ -54,7 +54,7 @@ If you have not already cloned the lab code repository for **DP-420** to the env
     az login
     cd 16-measure-performance
     bash init.sh
-    dotnet add package Microsoft.Azure.Cosmos --version 3.22.1
+    dotnet add package Microsoft.Azure.Cosmos --version 3.65.0
     dotnet build
     dotnet run --load-data
 

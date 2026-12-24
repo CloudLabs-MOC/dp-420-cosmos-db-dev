@@ -134,7 +134,7 @@ Using the credentials from the newly created account, you will connect with the 
 
     > **Note:** This command will open the terminal with the starting directory already set to the **20-sdk-regions** folder.
 
-1. Build the project using the [dotnet build][docs.microsoft.com/dotnet/core/tools/dotnet-build] command:
+1. Build the project using the [dotnet build][learn.microsoft.com/dotnet/core/tools/dotnet-build] command:
 
     ```
     dotnet build
@@ -146,7 +146,7 @@ Using the credentials from the newly created account, you will connect with the 
 
 1. Open the **script.cs** code file within the **20-sdk-regions** folder.
 
-    > **Note:** The **[Microsoft.Azure.Cosmos][nuget.org/packages/microsoft.azure.cosmos/3.22.1]** library has already been pre-imported from NuGet.
+    > **Note:** The **[Microsoft.Azure.Cosmos][nuget.org/packages/microsoft.azure.cosmos/3.65.0]** library has already been pre-imported from NuGet.
 
 1. Locate the **string** variable named **endpoint**. Set its value to the **endpoint** of the Azure Cosmos DB account you created earlier.
   
@@ -181,9 +181,9 @@ The **CosmosClientOptions** class includes a property to configure the list of r
     };
     ```
 
-    > **Note:** Alternatively; you can use the [Microsoft.Azure.Cosmos.Regions][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.regions] static class which includes built-in string properties for various Azure regions.
+    > **Note:** Alternatively; you can use the [Microsoft.Azure.Cosmos.Regions][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.regions] static class which includes built-in string properties for various Azure regions.
 
-1. Create a new instance of the **CosmosClientOptions** named **options** class with the [ApplicationPreferredRegions][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.cosmosclientoptions.applicationpreferredregions] property set to the **regions** variable:
+1. Create a new instance of the **CosmosClientOptions** named **options** class with the [ApplicationPreferredRegions][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.cosmosclientoptions.applicationpreferredregions] property set to the **regions** variable:
 
     ```
     CosmosClientOptions options = new () 
@@ -204,7 +204,7 @@ The **CosmosClientOptions** class includes a property to configure the list of r
     Container container = client.GetContainer("cosmicworks", "products");
     ```
 
-1. Use the [ReadItemAsync][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.readitemasync] method of the **container** variable to retrieve the a specific item from the server and store the result in a variable named **response** of the nullable [ItemResponse][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.itemresponse] type:
+1. Use the [ReadItemAsync][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.readitemasync] method of the **container** variable to retrieve the a specific item from the server and store the result in a variable named **response** of the nullable [ItemResponse][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.itemresponse] type:
 
     ```
     ItemResponse<dynamic> response = await container.ReadItemAsync<dynamic>(
@@ -259,7 +259,7 @@ The **CosmosClientOptions** class includes a property to configure the list of r
 
 1. In **Visual Studio Code**, open the context menu for the **20-sdk-regions** folder and then select **Open in Integrated Terminal** to open a new terminal instance.
 
-1. Build and run the project using the **[dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run]** command:
+1. Build and run the project using the **[dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run]** command:
 
     ```
     dotnet run

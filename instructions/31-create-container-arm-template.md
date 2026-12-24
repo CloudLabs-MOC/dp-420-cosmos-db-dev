@@ -137,7 +137,7 @@ The **Microsoft.DocumentDB** resource provider in Azure Resource Manager makes i
     echo $resourceGroup
     ```
 
-1. Deploy the Azure Resource Manager template using the [az deployment group create][docs.microsoft.com/cli/azure/deployment/group] command:
+1. Deploy the Azure Resource Manager template using the [az deployment group create][learn.microsoft.com/cli/azure/deployment/group] command:
 
     ```
     az deployment group create --name "arm-deploy-account" --resource-group $resourceGroup --template-file .\deploy.json

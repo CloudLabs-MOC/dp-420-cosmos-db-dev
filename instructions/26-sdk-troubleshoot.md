@@ -59,7 +59,7 @@ On the Azure Cosmos DB for NoSQL account ,you can retrieve the endpoint and key 
 
 ### Task 3: Import the Microsoft.Azure.Cosmos library into a .NET script
 
-The .NET CLI includes an [add package][docs.microsoft.com/dotnet/core/tools/dotnet-add-package] command to import packages from a pre-configured package feed. A .NET installation uses NuGet as its default package feed.
+The .NET CLI includes an [add package][learn.microsoft.com/dotnet/core/tools/dotnet-add-package] command to import packages from a pre-configured package feed. A .NET installation uses NuGet as its default package feed.
 
 1. In **Visual Studio Code**, in the **Explorer** pane, browse to the **26-sdk-troubleshoot** folder.
 
@@ -67,10 +67,10 @@ The .NET CLI includes an [add package][docs.microsoft.com/dotnet/core/tools/dotn
 
     > &#128221; This command will open the terminal with the starting directory already set to the **26-sdk-troubleshoot** folder.
 
-1. Add the [Microsoft.Azure.Cosmos][nuget.org/packages/microsoft.azure.cosmos/3.22.1] package from NuGet using the following command:
+1. Add the [Microsoft.Azure.Cosmos][nuget.org/packages/microsoft.azure.cosmos/3.65.0] package from NuGet using the following command:
 
     ```
-    dotnet add package Microsoft.Azure.Cosmos --version 3.22.1
+    dotnet add package Microsoft.Azure.Cosmos --version 3.65.0
     ```
 
 ### Task 4: Run a script to create menu-driven options to insert and delete documents
@@ -97,7 +97,7 @@ Before we can run our application, we need to connect it to our Azure Cosmos DB 
 
     > &#128221; For example, if your key is: **fDR2ci9QgkdkvERTQ==**, then the C# statement would be: **private static readonly string key = "fDR2ci9QgkdkvERTQ==";**.
 
-1. Build and run the project using the [dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run] command:
+1. Build and run the project using the [dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run] command:
 
     ```
     dotnet run
@@ -410,12 +410,12 @@ Even the most junior developers knows that proper error handling must be added t
 
 
 [code.visualstudio.com/docs/getstarted]: https://code.visualstudio.com/docs/getstarted/tips-and-tricks
-[docs.microsoft.com/dotnet/core/tools/dotnet-add-package]: https://docs.microsoft.com/dotnet/core/tools/dotnet-add-package
-[docs.microsoft.com/dotnet/core/tools/dotnet-run]: https://docs.microsoft.com/dotnet/core/tools/dotnet-run
-[nuget.org/packages/microsoft.azure.cosmos/3.22.1]: https://www.nuget.org/packages/Microsoft.Azure.Cosmos/3.22.1
-[/rest/api/cosmos-db/create-a-document#status-codes]:https://docs.microsoft.com/rest/api/cosmos-db/create-a-document#status-codes
-[dotnet/api/system.net.httpstatuscode]:https://docs.microsoft.com/dotnet/api/system.net.httpstatuscode?view=net-6.0
-[/rest/api/cosmos-db/delete-a-document]:https://docs.microsoft.com/rest/api/cosmos-db/delete-a-document#status-codes
+[learn.microsoft.com/dotnet/core/tools/dotnet-add-package]: https://learn.microsoft.com/dotnet/core/tools/dotnet-add-package
+[learn.microsoft.com/dotnet/core/tools/dotnet-run]: https://learn.microsoft.com/dotnet/core/tools/dotnet-run
+[nuget.org/packages/microsoft.azure.cosmos/3.65.0]: https://www.nuget.org/packages/Microsoft.Azure.Cosmos/3.65.0
+[/rest/api/cosmos-db/create-a-document#status-codes]:https://learn.microsoft.com/rest/api/cosmos-db/create-a-document#status-codes
+[dotnet/api/system.net.httpstatuscode]:https://learn.microsoft.com/dotnet/api/system.net.httpstatuscode?view=net-6.0
+[/rest/api/cosmos-db/delete-a-document]:https://learn.microsoft.com/rest/api/cosmos-db/delete-a-document#status-codes
 
 ### Review
 

@@ -211,13 +211,13 @@ You will now use an asynchronous stream to create a simple-to-understand for-eac
     string sql = "SELECT * FROM products p";
     ```
 
-1. Create a new variable of type [QueryDefinition] [docs.microsoft.com/dotnet/api/azure.cosmos.querydefinition] passing in the **sql** variable as a parameter to the constructor:
+1. Create a new variable of type [QueryDefinition] [learn.microsoft.com/dotnet/api/azure.cosmos.querydefinition] passing in the **sql** variable as a parameter to the constructor:
 
     ```
     QueryDefinition query = new (sql);
     ```
 
-1. Create a new **await foreach** loop by invoking the generic [GetItemQueryIterator] [docs.microsoft.com/dotnet/api/azure.cosmos.cosmoscontainer.getitemqueryiterator] method of the [CosmosContainer] [docs.microsoft.com/dotnet/api/azure.cosmos.cosmoscontainer] class passing in the **query** variable as a parameter, and then asynchronously iterating over the results using the variable **product** to represent an instance of type **Product**:
+1. Create a new **await foreach** loop by invoking the generic [GetItemQueryIterator] [learn.microsoft.com/dotnet/api/azure.cosmos.cosmoscontainer.getitemqueryiterator] method of the [CosmosContainer] [learn.microsoft.com/dotnet/api/azure.cosmos.cosmoscontainer] class passing in the **query** variable as a parameter, and then asynchronously iterating over the results using the variable **product** to represent an instance of type **Product**:
 
     ```
     await foreach (Product product in container.GetItemQueryIterator<Product>(query))
@@ -264,7 +264,7 @@ You will now use an asynchronous stream to create a simple-to-understand for-eac
 
     ![06](media/c25.png)
 
-1. Build and run the project using the [dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run] command:
+1. Build and run the project using the [dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run] command:
 
     ```
     dotnet run
