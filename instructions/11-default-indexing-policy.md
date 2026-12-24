@@ -101,7 +101,7 @@ The [cosmicworks][nuget.org/packages/cosmicworks] command-line tool deploys samp
 1. Install the [cosmicworks][nuget.org/packages/cosmicworks] command-line tool for global use on your machine.
 
     ```
-    dotnet tool install cosmicworks --global --version 1.*
+    dotnet tool install cosmicworks --global --version 2.*
     ```
   
     ![06](media/DB50.png)
@@ -114,22 +114,15 @@ The [cosmicworks][nuget.org/packages/cosmicworks] command-line tool deploys samp
 
     | **Option** | **Value** |
     | --- | --- |
-    | **--endpoint** | *The endpoint value you copied earlier in this lab* |
-    | **--key** | *The key value you coped earlier in this lab* |
-    | **--datasets** | *product* |
+    | **--connection-string** | *The Primary Connection String value you copied earlier in this lab* |
 
     ```
-    cosmicworks --endpoint <cosmos-endpoint> --key <cosmos-key> --datasets product
+    cosmicworks --connection-string "<CONNECTION_STRING>" --disable-hierarchical-partition-keys
     ```
 
-    > &#128221; For example, if your endpoint is: **https&shy;://dp420.documents.azure.com:443/** and your key is: **fDR2ci9QgkdkvERTQ==**, then the command would be:
-    > ``cosmicworks --endpoint https://dp420.documents.azure.com:443/ --key fDR2ci9QgkdkvERTQ== --datasets product``
 
     >**Note**: If you're getting an error, close the Visual Studio code reopen it and try to run the command once again.
 
-1. You will be prompted for placing the **Parsing Connection String**, place the copied value from the Task 1.
-
-    ![06](media/M7E1T2S6.png)
 
 1. Wait for the **cosmicworks** command to finish populating the account with a database, container, and items.
 

@@ -1,19 +1,19 @@
-# Lab 09: Search data using Azure AI Search and Azure Cosmos DB for NoSQL
+# Lab 09: Search data using Foundry IQ (Azure AI Search) and Azure Cosmos DB for NoSQL
 
 ## Estimated Timing: 30 minutes
 
 ## Lab Scenario
 
-Azure AI Search combines a search engine as a service with deep integration with AI capabilities to enrich the information in the search index.
+Foundry IQ (Azure AI Search) combines a search engine as a service with deep integration with AI capabilities to enrich the information in the search index.
 
-In this lab, you will build an Azure AI Search index that automatically indexes data in an Azure Cosmos DB for NoSQL container and enriches the data using the Azure AI Translator functionality.
+In this lab, you will build a Foundry IQ (Azure AI Search) index that automatically indexes data in an Azure Cosmos DB for NoSQL container.
 
 ## Lab Objectives
 
 In this lab, you will complete the following tasks:
 - Task 1: Create an Azure Cosmos DB for NoSQL account.
 - Task 2: Send your Azure Cosmos DB for NoSQL account with sample data.
-- Task 3: Create an Azure AI Search resource.
+- Task 3: Create an Foundry IQ (Azure AI Search) resource.
 - Task 4: Build indexer and index for Azure Cosmos DB for NoSQL data.
 - Task 5: Validate the index with example search queries.
 
@@ -98,7 +98,7 @@ You will use a command-line utility that creates a **cosmicworks** database and 
 1. Install the [cosmicworks][nuget.org/packages/cosmicworks] command-line tool for global use on your machine.
 
     ```
-    dotnet tool install cosmicworks --global --version 1.*
+    dotnet tool install cosmicworks --global --version 2.*
     ```
 
     ![06](media/DB50.png)
@@ -110,17 +110,13 @@ You will use a command-line utility that creates a **cosmicworks** database and 
 1. Run cosmicworks to seed your Azure Cosmos DB account with the following command-line options:
 
     | **Option** | **Value** |
-    | :--- | :--- |
-    | **--endpoint** | *The endpoint value you copied earlier in this lab* |
-    | **--key** | *The key value you coped earlier in this lab* |
-    | **--datasets** | *product* |
+    | --- | --- |
+    | **--connection-string** | *The Primary Connection String value you copied earlier in this lab* |
 
     ```
-    cosmicworks --endpoint <cosmos-endpoint> --key <cosmos-key> --datasets product
+    cosmicworks --connection-string "<CONNECTION_STRING>" --disable-hierarchical-partition-keys
     ```
 
-    > **For example:** if your endpoint is: **https&shy;://dp420.documents.azure.com:443/** and your key is: **fDR2ci9QgkdkvERTQ==**, then the command would be:
-    > ``cosmicworks --endpoint https://dp420.documents.azure.com:443/ --key fDR2ci9QgkdkvERTQ== --datasets product``
 
     >**Note**: If you're getting an error, close the visual studio code reopen it and try to run the command once again.
 
@@ -137,30 +133,26 @@ You will use a command-line utility that creates a **cosmicworks** database and 
     >    ![06](media/DB61.png)
     >
     >-  Wait a few minutes for the firewall rule to take effect.
-    >
-    >- You will be prompted for placing the **Parsing Connection String**, place the copied value from the previous task.
-    >
-    >   ![06](media/M7E1T2S6.png)
 
     > **Note:** If the error still occurs, perform the following steps and run the below command, replace the connection string with the value you have copied in Task 1.
     > 
     >    ```
-    >    cosmicworks --connection-string "<your-connection-string>" --datasets product
+    >    cosmicworks --connection-string "<your-connection-string>" --disable-hierarchical-partition-keys
     >    ```
 
 1. Wait for the **cosmicworks** command to finish populating the account with a database, container, and items.
 
 1. Close the integrated terminal. And close **Visual Studio Code**.
 
-## Task 3: Create an Azure AI Search resource
+## Task 3: Create an Foundry IQ (Azure AI Search) resource
 
-Before continuing with this exercise, you must first create a new Azure AI Search instance.
+Before continuing with this exercise, you must first create a new Foundry IQ (Azure AI Search) instance.
 
 1. Navigate back to Azure portal, click **Create a resource**.
 
     ![06](media/DB53.png)
 
-1. Search for **Azure AI Search (1)**, then select **Create (2)** and choose **Azure AI Search (3)**.
+1. Search for **Foundry IQ (Azure AI Search) (1)**, then select **Create (2)** and choose **Foundry IQ (Azure AI Search) (3)**.
 
     ![06](media/DB55.png)
 
@@ -183,7 +175,7 @@ Before continuing with this exercise, you must first create a new Azure AI Searc
 
     ![06](media/DB57.png)
 
-4. Wait for the deployment to complete, then click **Go to resource** to the newly created **Azure AI Search** account resource.
+4. Wait for the deployment to complete, then click **Go to resource** to the newly created **Foundry IQ (Azure AI Search)** account resource.
 
     ![06](media/DB58.png)
 
@@ -198,7 +190,7 @@ Before continuing with this exercise, you must first create a new Azure AI Searc
 
 You will create an indexer that indexes a subset of data in a specific Azure Cosmos DB for NoSQL container on an hourly basis.
 
-1. On the **Azure AI Search** service Overview page, click **Import data** to begin creating a search index from Azure Cosmos DB.
+1. On the **Foundry IQ (Azure AI Search)** service Overview page, click **Import data** to begin creating a search index from Azure Cosmos DB.
 
     ![06](media/M10E1T4S1.png)
 
@@ -286,9 +278,9 @@ You will create an indexer that indexes a subset of data in a specific Azure Cos
 
 ## Task 5: Validate index with example search queries
 
-Now that your materialized view of the Azure Cosmos DB for NoSQL data is in the search index, you can perform a few basic queries that take advantage of the features in Azure AI Search.
+Now that your materialized view of the Azure Cosmos DB for NoSQL data is in the search index, you can perform a few basic queries that take advantage of the features in Foundry IQ (Azure AI Search).
 
-> **Note:** This lab is not intended to teach the Azure AI Search syntax. These queries were curated to showcase some of the features available in the search index and engine.
+> **Note:** This lab is not intended to teach the Foundry IQ (Azure AI Search) syntax. These queries were curated to showcase some of the features available in the search index and engine.
 
 1. In the **Search explorer** tab, select the **View** pulldown and then select the **JSON view**.
 
@@ -381,7 +373,7 @@ Now that your materialized view of the Azure Cosmos DB for NoSQL data is in the 
 
 ## Summary
 
-This lab guides you through integrating Azure AI Search with Azure Cosmos DB for NoSQL, where you'll create a Cosmos DB account, populate it with sample data, set up an Azure AI Search resource, and build an indexer. 
+This lab guides you through integrating Foundry IQ (Azure AI Search) with Azure Cosmos DB for NoSQL, where you'll create a Cosmos DB account, populate it with sample data, set up an Foundry IQ (Azure AI Search) resource, and build an indexer. 
 
 ## Review
 
@@ -389,7 +381,7 @@ In this lab, you have completed:
 
 - Created an Azure Cosmos DB for NoSQL account.
 - Send your Azure Cosmos DB for NoSQL account with sample data.
-- Created an Azure AI Search resource.
+- Created an Foundry IQ (Azure AI Search) resource.
 - Built indexer and index for Azure Cosmos DB for NoSQL data.
 - Validated index with example search queries.
 

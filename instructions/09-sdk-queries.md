@@ -8,7 +8,7 @@ The latest version of the .NET SDK for Azure Cosmos DB for NoSQL makes it easier
 
 This library has special functionality to make it easier to query Azure Cosmos DB using [https://learn.microsoft.com/en-us/dotnet/api/microsoft.azure.cosmos.feediterator?view=azure-dotnet].
 
-In this lab, you'll use an asynchronous stream to iterate over a large result set returned from Azure Cosmos DB for NoSQL. You will use the .NET SDK to query and iterate over results.
+In this lab, you'll use a feed iterator to iterate over a large result set returned from Azure Cosmos DB for NoSQL. You will use the .NET SDK to query and iterate over results.
 
 ## Lab Objectives
 
@@ -162,9 +162,9 @@ The [cosmicworks][nuget.org/packages/cosmicworks] command-line tool deploys samp
 
 ## Task 4: Iterate over the results of a NoSQL query using the SDK
 
-In this task, you will modify a C# script to connect to your Cosmos DB, execute a SQL query to retrieve all products, and use an asynchronous loop to display each product's ID, name, and price. This task helps reinforce querying and data handling in a NoSQL environment with the Azure Cosmos DB SDK.
+In this task, you will modify a C# script to connect to your Cosmos DB, execute a SQL query to retrieve all products, and use a feed iterator loop to display each product's ID, name, and price. This task helps reinforce querying and data handling in a NoSQL environment with the Azure Cosmos DB SDK.
 
-You will now use an asynchronous stream to create a simple-to-understand for-each loop over paginated results from Azure Cosmos DB. Behind the scenes, the SDK will manage the feed iterator and make sure subsequent requests are invoked correctly.
+You will now use a feed iterator to create a simple loop over paginated results from Azure Cosmos DB. Behind the scenes, the SDK will manage the feed iterator and make sure subsequent requests are invoked correctly.
 
 1. In **Visual Studio Code**, in the **Explorer** pane, browse to the **09-execute-query-sdk (1)** folder.
 
@@ -193,14 +193,14 @@ You will now use an asynchronous stream to create a simple-to-understand for-eac
 
      >**Note**: For example, if your key is: **fDR2ci9QgkdkvERTQ==**, then the C# statement would be: **string key = "fDR2ci9QgkdkvERTQ==";**.
 
-1. Remove the `12` th line, `CosmosContainer container = await database.CreateContainerIfNotExistsAsync("products", "/categoryId");`.
+1. Remove the `12` th line, `Container container = await database.CreateContainerIfNotExistsAsync("products", "/categoryId");`.
 
     ![06](media/c22.png) 
 
 1. Add the below Statement.
 
     ```
-    CosmosContainer container = database.GetContainer("products");
+    Container container = database.GetContainer("products");
     ```
 
     ![06](media/c23.png) 
@@ -217,15 +217,21 @@ You will now use an asynchronous stream to create a simple-to-understand for-eac
     QueryDefinition query = new (sql);
     ```
 
-1. Create a new **await foreach** loop by invoking the generic [GetItemQueryIterator] [learn.microsoft.com/dotnet/api/azure.cosmos.cosmoscontainer.getitemqueryiterator] method of the [CosmosContainer] [learn.microsoft.com/dotnet/api/azure.cosmos.cosmoscontainer] class passing in the **query** variable as a parameter, and then asynchronously iterating over the results using the variable **product** to represent an instance of type **Product**:
+1. Create a new feed iterator by invoking the generic [GetItemQueryIterator](https://learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.getitemqueryiterator) method of the [Container](https://learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container) class, passing in the **query** variable as a parameter. Then loop with **while (iterator.HasMoreResults)**, calling **ReadNextAsync** to fetch each page of results, and use an inner **foreach** loop to process the **Product** items in the page:
 
     ```
-    await foreach (Product product in container.GetItemQueryIterator<Product>(query))
+    FeedIterator<Product> iterator = container.GetItemQueryIterator<Product>(query);
+
+    while (iterator.HasMoreResults)
     {
+        FeedResponse<Product> page = await iterator.ReadNextAsync();
+        foreach (Product product in page)
+        {
+        }
     }
     ```
 
-1. Within the **await foreach** loop, use the built-in **Console.WriteLine** static method to format and print the **id**, **name**, and **price** properties of the **product** variable:
+1. Within the inner **foreach** loop, use the built-in **Console.WriteLine** static method to format and print the **id**, **name**, and **price** properties of the **product** variable:
 
     ```
     Console.WriteLine($"[{product.id}]\t{product.name,35}\t{product.price,15:C}");
@@ -235,7 +241,7 @@ You will now use an asynchronous stream to create a simple-to-understand for-eac
   
     ```
     using System;
-    using Azure.Cosmos;
+    using Microsoft.Azure.Cosmos;
 
     string endpoint = "<cosmos-endpoint>";
 
@@ -243,16 +249,22 @@ You will now use an asynchronous stream to create a simple-to-understand for-eac
 
     CosmosClient client = new CosmosClient(endpoint, key);
 
-    CosmosDatabase database = await client.CreateDatabaseIfNotExistsAsync("cosmicworks");
+    Database database = await client.CreateDatabaseIfNotExistsAsync("cosmicworks");
 
-    CosmosContainer container = await database.CreateContainerIfNotExistsAsync("products", "/categoryId");
+    Container container = await database.CreateContainerIfNotExistsAsync("products", "/categoryId");
 
     string sql = "SELECT * FROM products p";
     QueryDefinition query = new (sql);
 
-    await foreach (Product product in container.GetItemQueryIterator<Product>(query))
+    FeedIterator<Product> iterator = container.GetItemQueryIterator<Product>(query);
+
+    while (iterator.HasMoreResults)
     {
-        Console.WriteLine($"[{product.id}]\t{product.name,35}\t{product.price,15:C}");
+        FeedResponse<Product> page = await iterator.ReadNextAsync();
+        foreach (Product product in page)
+        {
+            Console.WriteLine($"[{product.id}]\t{product.name,35}\t{product.price,15:C}");
+        }
     }
     ```
 
