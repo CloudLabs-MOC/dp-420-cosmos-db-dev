@@ -284,7 +284,7 @@ Now, let’s create a transactional batch that will error purposefully. This bat
 1. Create a **Product** variable named **helmet** with a unique identifier of **012C**, a name of **New Helmet**, and a category identifier of **0feee2e4-687a-4d69-b64e- be36afc33e74**:
 
     ```
-    Product helmet = new("012C", "New Helmet", "0feee2e4-687a-4d69-b64e-be36afc33e74");
+    Product helmet = new("012C", "New Helmet", "9603ca6c-9e28-4a02-9194-51cdb7fea816");
     ```
 
 1. Create a variable of type **PartitionKey** named **partitionKey** passing in **9603ca6c-9e28-4a02-9194-51cdb7fea816** as a constructor parameter:
@@ -330,7 +330,7 @@ result in a variable named **batch** of type **TransactionalBatch**:
     Container container = await database.CreateContainerIfNotExistsAsync("products", "/categoryId", 400);
 
     Product light = new("012B", "Flickering Strobe Light", "9603ca6c-9e28-4a02-9194-51cdb7fea816");
-    Product helmet = new("012C", "New Helmet", "0feee2e4-687a-4d69-b64e-be36afc33e74");
+    Product helmet = new("012C", "New Helmet", "9603ca6c-9e28-4a02-9194-51cdb7fea816");
     
     PartitionKey partitionKey = new ("9603ca6c-9e28-4a02-9194-51cdb7fea816");
     
