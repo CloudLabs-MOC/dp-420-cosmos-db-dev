@@ -1,11 +1,11 @@
 using Microsoft.Azure.Functions.Worker;
 using Microsoft.Extensions.Logging;
 
-public class ItemsListener
+public class ProductChangeFeed
 {
-    private readonly ILogger<ItemsListener> _logger;
+    private readonly ILogger<ProductChangeFeed> _logger;
 
-    public ItemsListener(ILogger<ItemsListener> logger)
+    public ProductChangeFeed(ILogger<ProductChangeFeed> logger)
     {
         _logger = logger;
     }

@@ -259,7 +259,7 @@ In this task, you'll build the Azure Cosmos DB-triggered function locally as a c
 
     - **ItemsListener.csproj**: targets **net10.0** and references **Microsoft.Azure.Functions.Worker** and the **Microsoft.Azure.Functions.Worker.Extensions.CosmosDB** 4.x extension.
     - **Product.cs**: the **Product** type that the trigger deserializes each item into.
-    - **ItemsListener.cs**: the function with the **CosmosDBTrigger**.
+    - **ProductChangeFeed.cs**: the function with the **CosmosDBTrigger**.
     - **local.settings.json**: the local application settings.
 
 1. Open **local.settings.json** and replace **\<cosmos-connection-string\>** with the **Primary Connection String** you copied in Task 1, then save the file.
@@ -268,7 +268,7 @@ In this task, you'll build the Azure Cosmos DB-triggered function locally as a c
     "CosmosDBConnection": "<cosmos-connection-string>"
     ```
 
-1. Open **ItemsListener.cs** and observe the trigger. It uses the 4.x attribute names **Connection**, **containerName** and **LeaseContainerName**, and binds the batch to **IReadOnlyList\<Product\>**:
+1. Open **ProductChangeFeed.cs** and observe the trigger. It uses the 4.x attribute names **Connection**, **containerName** and **LeaseContainerName**, and binds the batch to **IReadOnlyList\<Product\>**:
 
     ```
     [Function("ItemsListener")]
