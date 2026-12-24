@@ -21,7 +21,7 @@ In this lab, you will complete the following tasks:
 
 In this task, you will launch the Azure Cosmos DB Emulator, a local tool that simulates the Azure Cosmos DB environment. You'll retrieve the connection string from the emulator. The task involves verifying that the emulator is running and checking the initial state of the Data Explorer.
 
-Your environment should already have the emulator pre-installed. If not, refer to the [installation instructions] [docs.microsoft.com/azure/cosmos-db/local-emulator] to install the Azure Cosmos DB Emulator. Once the emulator has started, you can retrieve the connection string and use it to connect to the emulator using the Azure SDK for .NET or any other SDK of your choice.
+Your environment should already have the emulator pre-installed. If not, refer to the [installation instructions] [learn.microsoft.com/azure/cosmos-db/local-emulator] to install the Azure Cosmos DB Emulator. Once the emulator has started, you can retrieve the connection string and use it to connect to the emulator using the Azure SDK for .NET or any other SDK of your choice.
 
 1. Search and Start the **Azure Cosmos DB Emulator** from Start Menu of window.
 
@@ -77,13 +77,13 @@ The **Microsoft.Azure.Cosmos** library has already been pre-installed in the .NE
 
      >**Note**: *C2y6yDjf5/R+ob0N8A7Cgv30VRDJIWEHLM+4QDU5DE2nQ9nDuVTqobD4b8mGGyPMbIZnqyMsEcaGQy67XIw/Jw==* is the default key for all installations of the emulator. This key can be changed using command line options.
 
-1. Asynchronously invoke the [CreateDatabaseIfNotExistsAsync] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.cosmosclient.createdatabaseifnotexistsasync] method of the **client** variable passing in the name of the new database (**cosmicworks**) you would like to create within the emulator and storing the result in a variable of type [Database] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.database]:
+1. Asynchronously invoke the [CreateDatabaseIfNotExistsAsync] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.cosmosclient.createdatabaseifnotexistsasync] method of the **client** variable passing in the name of the new database (**cosmicworks**) you would like to create within the emulator and storing the result in a variable of type [Database] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.database]:
 
     ```
     Database database = await client.CreateDatabaseIfNotExistsAsync("cosmicworks");
     ```
 
-1. Use the built-in **Console.WriteLine** static method to print the [Id] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.database.id] property of the Database class with a header titled **New Database**:
+1. Use the built-in **Console.WriteLine** static method to print the [Id] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.database.id] property of the Database class with a header titled **New Database**:
 
     ```
     Console.WriteLine($"New Database:\tId: {database.Id}");
@@ -113,13 +113,13 @@ The **Microsoft.Azure.Cosmos** library has already been pre-installed in the .NE
     
     >**Note**: This command will open the terminal with the starting directory already set to the **05-sdk-offline** folder.
 
-1. Add the [Microsoft.Azure.Cosmos] [nuget.org/packages/microsoft.azure.cosmos/3.22.1] package from NuGet using the following command:
+1. Add the [Microsoft.Azure.Cosmos] [nuget.org/packages/microsoft.azure.cosmos/3.65.0] package from NuGet using the following command:
 
     ```
-    dotnet add package Microsoft.Azure.Cosmos --version 3.22.1
+    dotnet add package Microsoft.Azure.Cosmos --version 3.65.0
     ```
 
-1. Build and run the project using the [dotnet run] [docs.microsoft.com/dotnet/core/tools/dotnet-run] command:
+1. Build and run the project using the [dotnet run] [learn.microsoft.com/dotnet/core/tools/dotnet-run] command:
 
     ```
     dotnet run
@@ -164,13 +164,13 @@ Creating a new container is similar to the pattern used to create a new database
 
     ![06](media/DB32.png)
 
-1. Asynchronously invoke the [CreateContainerIfNotExistsAsync] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.database.createcontainerifnotexistsasync] method of the **database** variable passing in the name of the new container (**products**), the partition key path (**/categoryId**), and the throughput (**400**) you would like to create within the **cosmicworks** database and storing the result in a variable of type [Container] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container]:
+1. Asynchronously invoke the [CreateContainerIfNotExistsAsync] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.database.createcontainerifnotexistsasync] method of the **database** variable passing in the name of the new container (**products**), the partition key path (**/categoryId**), and the throughput (**400**) you would like to create within the **cosmicworks** database and storing the result in a variable of type [Container] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container]:
 
     ```
     Container container = await database.CreateContainerIfNotExistsAsync("products", "/categoryId", 400);
     ```
 
-1. Use the built-in **Console.WriteLine** static method to print the [Id] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.id] property of the Container class with a header titled **New Container**:
+1. Use the built-in **Console.WriteLine** static method to print the [Id] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.id] property of the Container class with a header titled **New Container**:
 
     ```
     Console.WriteLine($"New Container:\tId: {container.Id}");
@@ -201,7 +201,7 @@ Creating a new container is similar to the pattern used to create a new database
     
     ![06](media/1.png)
 
-1. Build and run the project using the [dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run] command:
+1. Build and run the project using the [dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run] command:
 
     ```
     dotnet run

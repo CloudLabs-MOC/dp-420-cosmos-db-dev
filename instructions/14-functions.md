@@ -311,7 +311,7 @@ The function you created earlier is a C# script that is edited in-portal. You wi
     #r "Microsoft.Azure.DocumentDB.Core"
     ```
 
-1. Add using blocks for the **System**, **System.Collections.Generic**, and [Microsoft.Azure.Documents] [docs.microsoft.com/dotnet/api/microsoft.azure.documents] namespaces:
+1. Add using blocks for the **System**, **System.Collections.Generic**, and [Microsoft.Azure.Documents] [learn.microsoft.com/dotnet/api/microsoft.azure.documents] namespaces:
 
     ```
     using System;
@@ -321,7 +321,7 @@ The function you created earlier is a C# script that is edited in-portal. You wi
 
 1. Create a new static method named **Run** that has two parameters:
 
-    - A parameter named **input** of type **IReadOnlyList\<\>** with a generic type of [Document][docs.microsoft.com/dotnet/api/microsoft.azure.documents.document].
+    - A parameter named **input** of type **IReadOnlyList\<\>** with a generic type of [Document][learn.microsoft.com/dotnet/api/microsoft.azure.documents.document].
 
     - A parameter named **log** of type **ILogger**.
 
@@ -345,7 +345,7 @@ The function you created earlier is a C# script that is edited in-portal. You wi
     }
     ```
 
-1. Within the foreach loop of the **Run** method, invoke the **LogInformation** method of the **log** variable passing in a string that prints the [Id][docs.microsoft.com/dotnet/api/microsoft.azure.documents.resource.id] property of the **item** variable:
+1. Within the foreach loop of the **Run** method, invoke the **LogInformation** method of the **log** variable passing in a string that prints the [Id][learn.microsoft.com/dotnet/api/microsoft.azure.documents.resource.id] property of the **item** variable:
 
     ```
     log.LogInformation($"Detected Operation:\t{item.Id}");

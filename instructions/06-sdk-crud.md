@@ -4,7 +4,7 @@
 
 ## Lab Scenario
 
-The [Microsoft.Azure.Cosmos.Container] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container] class includes a set of member methods to create, retrieve, update, and delete items within an Azure Cosmos DB for NoSQL container. Together, these methods perform some of the most common “CRUD” operations across various items within API for NoSQL containers.
+The [Microsoft.Azure.Cosmos.Container] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container] class includes a set of member methods to create, retrieve, update, and delete items within an Azure Cosmos DB for NoSQL container. Together, these methods perform some of the most common “CRUD” operations across various items within API for NoSQL containers.
 
 In this lab, you’ll use the SDK to perform everyday CRUD operations on an item within an Azure Cosmos DB for NoSQL container.
 
@@ -121,13 +121,13 @@ In this task, you will connect to the Azure Cosmos DB for NoSQL account using th
         
     >**Note**: This command will open the terminal with the starting directory already set to the **06-sdk-crud** folder.
 
-1. Add the [Microsoft.Azure.Cosmos] [nuget.org/packages/microsoft.azure.cosmos/3.22.1] package from NuGet using the following command:
+1. Add the [Microsoft.Azure.Cosmos] [nuget.org/packages/microsoft.azure.cosmos/3.65.0] package from NuGet using the following command:
 
     ```
-    dotnet add package Microsoft.Azure.Cosmos --version 3.22.1
+    dotnet add package Microsoft.Azure.Cosmos --version 3.65.0
     ```
 
-1. Build the project using the [dotnet build] [docs.microsoft.com/dotnet/core/tools/dotnet-build] command:
+1. Build the project using the [dotnet build] [learn.microsoft.com/dotnet/core/tools/dotnet-build] command:
 
     ```
     dotnet build
@@ -139,7 +139,7 @@ In this task, you will connect to the Azure Cosmos DB for NoSQL account using th
 
     ![06](media/DB38.png)
 
-    >**Note**: The **[Microsoft.Azure.Cosmos] [nuget.org/packages/microsoft.azure.cosmos/3.22.1]** library has already been pre-imported from NuGet.
+    >**Note**: The **[Microsoft.Azure.Cosmos] [nuget.org/packages/microsoft.azure.cosmos/3.65.0]** library has already been pre-imported from NuGet.
 
 1. Locate the **string** variable named **endpoint**. Set its value to the **endpoint** of the Azure Cosmos DB account you created in the previous lab.
 
@@ -197,7 +197,7 @@ In this task, you will connect to the Azure Cosmos DB for NoSQL account using th
 
     ![06](media/New-image67.png)
      
-1. Build and run the project using the [dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run] command:
+1. Build and run the project using the [dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run] command:
 
     ```
     dotnet run
@@ -267,7 +267,7 @@ In this task, You'll now use the set of asynchronous methods in the Microsoft.Az
     };
     ```
 
-1. Add the below command Asynchronously invoke the generic [CreateItemAsync<>][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.createitemasync] method of the **container** variable passing in the **saddle** variable as the method parameter and using **Product** as the generic type:
+1. Add the below command Asynchronously invoke the generic [CreateItemAsync<>][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.createitemasync] method of the **container** variable passing in the **saddle** variable as the method parameter and using **Product** as the generic type:
 
     ```
     await container.CreateItemAsync<Product>(saddle);
@@ -309,7 +309,7 @@ In this task, You'll now use the set of asynchronous methods in the Microsoft.Az
 
 1. In **Visual Studio Code**, open the context menu for the **06-sdk-crud** folder and then select **Open in Integrated Terminal** to open a new terminal instance.
 
-1. Build and run the project using the **[dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run]** command:
+1. Build and run the project using the **[dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run]** command:
 
     ```
     dotnet run
@@ -351,13 +351,13 @@ In this task, You'll now use the set of asynchronous methods in the Microsoft.Az
     string categoryId = "9603ca6c-9e28-4a02-9194-51cdb7fea816";
     ```
 
-1. Add the below command to create a variable of type [PartitionKey][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.partitionkey] named **partitionKey** passing in the **categoryId** variable as a constructor parameter:
+1. Add the below command to create a variable of type [PartitionKey][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.partitionkey] named **partitionKey** passing in the **categoryId** variable as a constructor parameter:
 
     ```
     PartitionKey partitionKey = new (categoryId);
     ```
 
-1. Add the below command to Asynchronously invoke the generic [ReadItemAsync<>][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.readitemasync] method of the **container** variable passing in the **id** and **partitionkey** variables as method parameters, using **Product** as the generic type, and storing the result in a variable named **saddle** of type **Product**:
+1. Add the below command to Asynchronously invoke the generic [ReadItemAsync<>][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.readitemasync] method of the **container** variable passing in the **id** and **partitionkey** variables as method parameters, using **Product** as the generic type, and storing the result in a variable named **saddle** of type **Product**:
 
     ```
     Product saddle = await container.ReadItemAsync<Product>(id, partitionKey);
@@ -400,7 +400,7 @@ In this task, You'll now use the set of asynchronous methods in the Microsoft.Az
 
     ![06](media/New-image67.png)
 
-1. Build and run the project using the **[dotnet run] [docs.microsoft.com/dotnet/core/tools/dotnet-run]** command:
+1. Build and run the project using the **[dotnet run] [learn.microsoft.com/dotnet/core/tools/dotnet-run]** command:
 
     ```
     dotnet run
@@ -464,7 +464,7 @@ While learning the SDK, it's not uncommon to use an online Azure Cosmos DB SDK a
     saddle.name = "Road LL Saddle";
     ```
 
-1. Add the below command to Asynchronously invoke the generic [UpsertItemAsync<>][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.upsertitemasync] method of the **container** variable passing in the **saddle** variable as the method parameter and using **Product** as the generic type:
+1. Add the below command to Asynchronously invoke the generic [UpsertItemAsync<>][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.upsertitemasync] method of the **container** variable passing in the **saddle** variable as the method parameter and using **Product** as the generic type:
 
     ```
     await container.UpsertItemAsync<Product>(saddle);
@@ -504,7 +504,7 @@ While learning the SDK, it's not uncommon to use an online Azure Cosmos DB SDK a
 
     ![06](media/New-image67.png)
 
-1. Build and run the project using the **[dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run]** command:
+1. Build and run the project using the **[dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run]** command:
 
     ```
     dotnet run
@@ -547,7 +547,7 @@ While learning the SDK, it's not uncommon to use an online Azure Cosmos DB SDK a
     await container.UpsertItemAsync<Product>(saddle);
     ```
 
-1. Add the below command to Asynchronously invoke the generic [DeleteItemAsync<>][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.deleteitemasync] method of the **container** variable passing in the **id** and **partitionkey** variables as method parameters and using **Product** as the generic type:
+1. Add the below command to Asynchronously invoke the generic [DeleteItemAsync<>][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.deleteitemasync] method of the **container** variable passing in the **id** and **partitionkey** variables as method parameters and using **Product** as the generic type:
 
     ```
     await container.DeleteItemAsync<Product>(id, partitionKey);
@@ -559,7 +559,7 @@ While learning the SDK, it's not uncommon to use an online Azure Cosmos DB SDK a
 
     ![06](media/New-image67.png)
 
-1. Build and run the project using the **[dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run]** command:
+1. Build and run the project using the **[dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run]** command:
 
     ```
     dotnet run

@@ -136,7 +136,7 @@ In this task, you will run a pre-built .NET application that inserts a large JSO
 
       > **Note:** This command will open the terminal with the starting directory already set to the **23-index-optimization** folder.
 
-1. Build the project using the [dotnet build][docs.microsoft.com/dotnet/core/tools/dotnet-build] command:
+1. Build the project using the [dotnet build][learn.microsoft.com/dotnet/core/tools/dotnet-build] command:
 
       ```
       dotnet build
@@ -168,14 +168,14 @@ In this task, you will run a pre-built .NET application that inserts a large JSO
 
 1. In **Visual Studio Code**, right-click on the **23-index-optimization** folder and then select **Open in Integrated Terminal** to open a new terminal instance.
 
-1. Build and run the project using the **[dotnet run] [docs.microsoft.com/dotnet/core/tools/dotnet-run]** command:
+1. Build and run the project using the **[dotnet run] [learn.microsoft.com/dotnet/core/tools/dotnet-run]** command:
 
       ```
       dotnet run
       ```
 1. Observe the output from the terminal. The item's unique identifier and the operation's request charge (in RUs) should be printed to the console.
 
-1. Build and run the project at least two more times using the **[dotnet run] [docs.microsoft.com/dotnet/core/tools/dotnet-run]** command. Observe the RU charge in the 
+1. Build and run the project at least two more times using the **[dotnet run] [learn.microsoft.com/dotnet/core/tools/dotnet-run]** command. Observe the RU charge in the 
    console output:
 
       ```
@@ -248,7 +248,7 @@ In this task, you will assume that our future queries focus primarily on the nam
 
 1. Return to **Visual Studio Code**. Return to the open terminal.
 
-1. Build and run the project at least two more times using the **[dotnet run] [docs.microsoft.com/dotnet/core/tools/dotnet-run]** command. Observe the new RU charge in the console output, which should be significantly less than the original charge. Since you are not indexing all the item properties, your writes' cost is  significantly lower when updating the index. This, however, can cost you greatly if your reads will need to query on properties that are not indexed.
+1. Build and run the project at least two more times using the **[dotnet run] [learn.microsoft.com/dotnet/core/tools/dotnet-run]** command. Observe the new RU charge in the console output, which should be significantly less than the original charge. Since you are not indexing all the item properties, your writes' cost is  significantly lower when updating the index. This, however, can cost you greatly if your reads will need to query on properties that are not indexed.
 
    ```
    dotnet run
@@ -272,7 +272,7 @@ In this task, you will assume that our future queries focus primarily on the nam
 
 1. Return to **Visual Studio Code**. Return to the open terminal.
 
-1. Build and run the project at least two more times using the **[dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run]** command. Observe the new RU charge in    the console output, which should be much less than the original charge.  How can this be? Since this script measures the RUs when you write the item, by choosing to    have no index, there is no overhead in maintaining that index. The flip side to this is that while your writes will generate fewer RUs, your reads will be very costly.
+1. Build and run the project at least two more times using the **[dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run]** command. Observe the new RU charge in    the console output, which should be much less than the original charge.  How can this be? Since this script measures the RUs when you write the item, by choosing to    have no index, there is no overhead in maintaining that index. The flip side to this is that while your writes will generate fewer RUs, your reads will be very costly.
 
    ```
    dotnet run
