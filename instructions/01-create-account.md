@@ -52,6 +52,10 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
     >**Note** : DeploymentID is the a unique id associated to each environment. You can find the value inside the environment details page.
 
+    ![](media/01-create-account-basics.png)
+
+    ![](media/01-create-account-capacity.png)
+
 1. Select **Review + Create** to navigate to the **Review + Create** tab, and then select **Create**.
 
     > &#128221; It can take 10-15 minutes for the Azure Cosmos DB for NoSQL account to be ready for use.
@@ -80,6 +84,8 @@ The Data Explorer will be your primary tool to manage the Azure Cosmos DB for No
     | **RU/s** | *400* |
 
 1. Back in the **Data Explorer** pane, expand the **cosmicworks** database node and then observe the **products** container node within the hierarchy.
+
+    ![](media/01-data-explorer-products.png)
 
 ### Task 3: Use the Data Explorer to create new items
 
@@ -117,6 +123,8 @@ The Data Explorer also includes a suite of features to query, create, and manage
 
 1. In the **Items** tab, observe the two new items in the **Items** pane.
 
+    ![](media/01-items.png)
+
 ### Task 4: Use the Data Explorer to issue a basic query
 
 Finally, the Data Explorer has a built-in query editor that is used to issue queries, observe the results, and measure impact in terms of request units per second (RU/s).
@@ -139,9 +147,13 @@ Finally, the Data Explorer has a built-in query editor that is used to issue que
 
 1. Observe the results of the query, which should include a single JSON item and all of its properties.
 
+    ![](media/01-query-results.png)
+
 1. In the **Query** tab, select **Query Stats**.
 
 1. Still in the **Query** tab, observe the value of the **Request Charge** field within the **Query Statistics** section.
+
+    ![](media/01-query-stats.png)
 
     > &#128221; Typically, the request charge for this simple query is between 2 and 3 RU/s when the container size is small.
 
