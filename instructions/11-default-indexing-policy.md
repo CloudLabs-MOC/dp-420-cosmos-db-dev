@@ -177,7 +177,7 @@ When a container is created by code, portal, or a tool; the indexing policy is s
    
     > &#128221; All paths are currently indexed, so this query should be relatively efficient.
 
-1. Within the **products** container node, select **Scale & Settings**.
+1. Within the **products** container node, select **Settings**, then select the **Indexing Policy** tab.
 
 1. Observe the default indexing policy within the **Indexing Policy** section:
 

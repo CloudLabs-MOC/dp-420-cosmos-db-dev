@@ -41,6 +41,7 @@ Let’s start simple by creating a serverless account. There’s not much to con
     | --- | --- |
     | **Subscription** | *Your existing Azure subscription* |
     | **Resource Group** | *Select an existing resource group.* |
+    | **Workload Type** | *Learning* |
     | **Account Name** | *Enter a globally unique name* |
     | **Location** | *Choose any available region* |
     | **Capacity mode** | *Select Serverless* |
@@ -97,6 +98,7 @@ Now, we are going to create a provisioned throughput account with more tradition
     | --- | --- |
     | **Subscription** | *Your existing Azure subscription* |
     | **Resource Group** | *Select an existing resource group.* |
+    | **Workload Type** | *Learning* |
     | **Account Name** | *cosmosdb420-XXXXXX* |
     | **Location** | *Choose any available region* |
     | **Capacity mode** | *Select provisioned throughput* |
