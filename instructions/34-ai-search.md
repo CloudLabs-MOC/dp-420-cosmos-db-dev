@@ -167,6 +167,8 @@ In this task, you'll create a container named **searchdocs** in the **cosmicwork
 
 1. In the Azure portal, open **Data Explorer** for your Azure Cosmos DB account, expand **cosmicworks** > **searchdocs**, select **Items**, and confirm that the three products exist.
 
+    ![](media/34-searchdocs-items.png)
+
 ## Summary
 
 In this lab, you created a container with a vector embedding policy and a full-text policy, loaded items that include embeddings, and ranked results with vector, full-text and hybrid (RRF) queries from the Azure Cosmos DB for NoSQL SDK.
