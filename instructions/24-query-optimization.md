@@ -183,9 +183,13 @@ Now, you will need to create a composite index if you sort your items using mult
 
 1. The query should fail with the error **The order by query does not have a corresponding composite index that it can be served from**.
 
-1. In the **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node, and then select **Settings**.
+    ![](media/24-order-by-error.png)
 
-1. In the **Settings** tab, navigate to the **Indexing Policy** section.
+1. In the **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node, and then select **Scale & Settings**.
+
+1. In the **Scale & Settings** pane, select the **Indexing Policy** tab.
+
+    ![](media/24-indexing-policy.png)
 
 1. Observe the default indexing policy:
 
@@ -276,9 +280,9 @@ Now, you will need to create a composite index if you sort your items using mult
 
 1. The query should fail with the error **The order by query does not have a corresponding composite index that it can be served from**.
 
-1. In the **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node, and then select **Settings** again.
+1. In the **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node, and then select **Scale & Settings** again.
 
-1. In the **Settings** tab, navigate to the **Indexing Policy** section.
+1. In the **Scale & Settings** pane, select the **Indexing Policy** tab.
 
 1. Replace the indexing policy with this modified JSON object and then **Save** the changes:
 

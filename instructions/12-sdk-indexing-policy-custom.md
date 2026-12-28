@@ -176,7 +176,7 @@ Just like with any other indexing policy, you can use the Data Explorer to view 
 
 1. In the **Data Explorer**, expand the **cosmicworks** database node, then observe the new **products** container node within the **API for NoSQL** navigation tree.
 
-1. Within the **products** container node of the **API for NoSQL** navigation tree, select **Settings**, then select the **Indexing Policy** tab.
+1. Within the **products** container node of the **API for NoSQL** navigation tree, select **Scale & Settings**, then select the **Indexing Policy** tab.
 
 1. Observe the indexing policy within the **Indexing Policy** section:
 

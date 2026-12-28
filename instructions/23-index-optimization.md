@@ -198,9 +198,11 @@ In this task, you will assume that our future queries focus primarily on the nam
 
 1. Within the **Azure Cosmos DB** account resource, navigate to the **Data Explorer** pane.
 
-1. In the **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node, and then select **Settings**.
+1. In the **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node, and then select **Scale & Settings**.
 
-1. In the **Settings** tab, navigate to the **Indexing Policy** section.
+1. In the **Scale & Settings** pane, select the **Indexing Policy** tab.
+
+    ![](media/24-indexing-policy.png)
 
 1. Observe the default indexing policy:
 
@@ -258,7 +260,7 @@ In this task, you will assume that our future queries focus primarily on the nam
 
 1. Return to your web browser.
 
-     >**Note:** If the **Indexing Policy** page is not open, go to **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node,     select **Settings** and navigate to the **Indexing Policy** section.
+     >**Note:** If the **Indexing Policy** page is not open, go to **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node,     select **Scale & Settings**, and then select the **Indexing Policy** tab.
 
 1. Replace the indexing policy with this modified JSON object and then **Save** the changes:
 
