@@ -5,8 +5,8 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 using _28_key_vault.Models;
 
-using Microsoft.Azure.KeyVault;
-using Microsoft.Azure.Services.AppAuthentication;
+using Azure.Identity;
+using Azure.Security.KeyVault.Secrets;
 
 using Microsoft.Azure.Cosmos;
 using Newtonsoft.Json;
@@ -97,18 +97,18 @@ namespace _28_key_vault.Controllers
         
         private static async Task<Tuple<bool,string>>  GetKeyVaultSecret()
         {
-            AzureServiceTokenProvider azureServiceTokenProvider = new AzureServiceTokenProvider("RunAs=App;");
-
             try
             {
-                var KVClient = new KeyVaultClient(
-                    new KeyVaultClient.AuthenticationCallback(azureServiceTokenProvider.KeyVaultTokenCallback));
+                // Parse the Secret Identifier URL into the vault address, secret name and version.
+                var secretId = new KeyVaultSecretIdentifier(new Uri("<Key Vault Secret Identifier>"));
 
-                var KeyVaultSecret = await KVClient.GetSecretAsync("<Key Vault Secret Identifier>")
+                // DefaultAzureCredential uses the web app's managed identity when it runs in Azure.
+                var KVClient = new SecretClient(secretId.VaultUri, new DefaultAzureCredential());
+
+                KeyVaultSecret keyVaultSecret = await KVClient.GetSecretAsync(secretId.Name, secretId.Version)
                     .ConfigureAwait(false);
 
-                return new Tuple<bool,string>(true, KeyVaultSecret.Value.ToString());
-
+                return new Tuple<bool,string>(true, keyVaultSecret.Value);
             }
             catch (Exception exp)
             {
