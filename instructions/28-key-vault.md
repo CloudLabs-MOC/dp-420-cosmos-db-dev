@@ -162,13 +162,13 @@ The .NET CLI includes an [add package][learn.microsoft.com/dotnet/core/tools/dot
 1. Add the [Microsoft.Azure.KeyVault][nuget.org/packages/Microsoft.Azure.KeyVault] package from NuGet using the following command:
 
     ```
-    dotnet add package Microsoft.Azure.KeyVault
+    dotnet add package Microsoft.Azure.KeyVault --version 3.0.5
     ```
 
 1. Add the [Microsoft.Azure.Services.AppAuthentication][nuget.org/packages/Microsoft.Azure.Services.AppAuthentication] package from NuGet using the following command:
 
     ```
-    dotnet add package Microsoft.Azure.Services.AppAuthentication
+    dotnet add package Microsoft.Azure.Services.AppAuthentication --version 1.6.2
     ```
 
 ### Task 6: Adding the Secret Identifier to your webapp

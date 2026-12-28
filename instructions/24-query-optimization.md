@@ -44,7 +44,8 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
     | **Resource group** | *DP-420-DeploymentID* |
     | **Account Name** | *Enter a globally unique name* |
     | **Location** | *Choose any available region* |
-    | **Capacity mode** | *Serverless* |
+    | **Workload Type** | *Learning* |
+    | **Capacity mode** | *Provisioned throughput* |
 
 
     >**Note** : DeploymentID is the a unique id associated to each environment. You can find the value inside the environment details page.
@@ -53,19 +54,7 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
 1. Wait for the deployment task to complete before continuing with this task.
 
-1. Go to the newly created **Azure Cosmos DB** account resource and navigate to the **Data Explorer** pane.
-
-1. In the **Data Explorer** pane, select **New Container**.
-
-1. In the **New Container** popup, enter the following values for each setting, and then select **OK**:
-
-    | **Setting** | **Value** |
-    | --- | --- |
-    | **Database id** | *Create new* &vert; *cosmicworks* |
-    | **Container id** | *products* |
-    | **Partition key** | */categoryId* |
-
-1. Back in the **Data Explorer** pane, expand the **cosmicworks** database node and then observe the **products** container node within the hierarchy.
+1. Go to the newly created **Azure Cosmos DB** account resource.
 
 1. In the resource blade, navigate to the **Keys** pane.
 
@@ -75,11 +64,13 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
     1. Record the value of the **PRIMARY KEY** field. You will use this **key** value later in this exercise.
 
+    1. Record the value of the **PRIMARY CONNECTION STRING** field. You will use it to seed the account in the next task.
+
 1. Close your web browser window or tab.
 
 ### Task 2: Seed your Azure Cosmos DB for NoSQL account with sample data
 
-You will use a command-line utility that creates a **cosmicworks** database and a **products** container. The tool will then create a set of items that you will observe using the change feed processor running in your terminal window.
+You will use a command-line utility that creates a **cosmicworks** database and a **products** container. Do not create the database or container yourself; the tool creates them (and sets their throughput) when it runs. The tool will then create a set of items that you will observe using the change feed processor running in your terminal window.
 
 1. In **Visual Studio Code**, open the **Terminal** menu and then select **Split Terminal** to open a new terminal side by side with your existing instance.
 
@@ -132,12 +123,12 @@ Before you modify the indexing policy, first, you will run a few sample SQL quer
 
 1. Delete the contents of the editor area.
 
-1. Create a new SQL query that will return all documents where the **name** is equivalent to **HL Headset**:
+1. Create a new SQL query that will return the name and price of every product:
 
     ```
     SELECT 
         p.name,
-        p.categoryName,
+        p.category.name AS categoryName,
         p.price
     FROM
         products p    
@@ -149,17 +140,17 @@ Before you modify the indexing policy, first, you will run a few sample SQL quer
 
 1. Delete the contents of the editor area.
 
-1. Create a new SQL query that will return all documents where the **name** is equivalent to **HL Headset**:
+1. Create a new SQL query that will return the name and price of every product:
 
     ```
     SELECT 
         p.name,
-        p.categoryName,
+        p.category.name AS categoryName,
         p.price
     FROM
         products p
     ORDER BY
-        p.categoryName DESC
+        p.category.name DESC
     ```
 
 1. Select **Execute Query**.
@@ -179,12 +170,12 @@ Now, you will need to create a composite index if you sort your items using mult
     ```
     SELECT 
         p.name,
-        p.categoryName,
+        p.category.name AS categoryName,
         p.price
     FROM
         products p
     ORDER BY
-        p.categoryName DESC,
+        p.category.name DESC,
         p.price ASC
     ```
 
@@ -230,7 +221,7 @@ Now, you will need to create a composite index if you sort your items using mult
       "compositeIndexes": [
         [
           {
-            "path": "/categoryName",
+            "path": "/category/name",
             "order": "descending"
           },
           {
@@ -251,12 +242,12 @@ Now, you will need to create a composite index if you sort your items using mult
     ```
     SELECT 
         p.name,
-        p.categoryName,
+        p.category.name AS categoryName,
         p.price
     FROM
         products p
     ORDER BY
-        p.categoryName DESC,
+        p.category.name DESC,
         p.price ASC
     ```
 
@@ -271,12 +262,12 @@ Now, you will need to create a composite index if you sort your items using mult
     ```
     SELECT 
         p.name,
-        p.categoryName,
+        p.category.name AS categoryName,
         p.price
     FROM
         products p
     ORDER BY
-        p.categoryName DESC,
+        p.category.name DESC,
         p.name ASC,
         p.price ASC
     ```
@@ -304,7 +295,7 @@ Now, you will need to create a composite index if you sort your items using mult
       "compositeIndexes": [
         [
           {
-            "path": "/categoryName",
+            "path": "/category/name",
             "order": "descending"
           },
           {
@@ -314,7 +305,7 @@ Now, you will need to create a composite index if you sort your items using mult
         ],
         [
           {
-            "path": "/categoryName",
+            "path": "/category/name",
             "order": "descending"
           },
           {
@@ -339,12 +330,12 @@ Now, you will need to create a composite index if you sort your items using mult
     ```
     SELECT 
         p.name,
-        p.categoryName,
+        p.category.name AS categoryName,
         p.price
     FROM
         products p
     ORDER BY
-        p.categoryName DESC,
+        p.category.name DESC,
         p.name ASC,
         p.price ASC
     ```
