@@ -1,4 +1,4 @@
-# Lab 11c - Monitor and troubleshoot an Azure Cosmos DB for NoSQL solution
+# Lab 27 - Back up and restore an Azure Cosmos DB for NoSQL account
 
 ## Lab scenario
 
@@ -45,8 +45,9 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
     | **Setting** | **Value** |
     | --- | --- |
+    | **Workload Type** | *Learning* |
     | **Subscription** | *Your existing Azure subscription* |
-    | **Resource group** | *DP-420-DeploymentID* |
+    | **Resource group** | *Cosmosdb-DeploymentID* |
     | **Account Name** | *Enter a globally unique name* |
     | **Location** | *Choose any available region* |
     | **Capacity mode** | *Provisioned throughput* |
@@ -284,7 +285,7 @@ Let's add some documents to those containers.
     | **Location** | *Selected an available location* |
     | **Select resources you would like to restore** | *Selected database/containers* |
     | **Restore Resource** | *salesOrder* |
-    | **Resource Group** | _DP-420-DeploymentID_|
+    | **Resource Group** | _Cosmosdb-DeploymentID_|
     | **Restore Target Account** | *choose a* ***new*** *Azure Cosmos DB account name* |
 
     > &#128221; For Azure Cosmos DB restores, you ***never*** restore on top of and *existing* account, and will always have to create a new Azure Cosmos DB account.

@@ -44,7 +44,7 @@ On the Azure Cosmos DB for NoSQL account ,you can retrieve the endpoint and key 
 
 1. If not already signed in, sign into the portal using the Microsoft credentials associated with your subscription.
 
-1. Select your resource group **DP-420-DeploymentID**, and select the **Cosmos DB** account you created in lab 1.
+1. Select your resource group **Cosmosdb-DeploymentID**, and select the **Cosmos DB** account you created in lab 1.
 
 1. Navigate to the **Keys** pane.
 

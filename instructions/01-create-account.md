@@ -42,8 +42,9 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
     | **Setting** | **Value** |
     | --: | :-- |
+    | **Workload Type** | *Learning* |
     | **Subscription** | *Your existing Azure subscription* |
-    | **Resource Group** | *DP-420-DeploymentID* |
+    | **Resource Group** | *Cosmosdb-DeploymentID* |
     | **Account Name** | *Enter a globally unique name* |
     | **Location** | *Choose any available region* |
     | **Capacity mode** | *Select provisioned throughput* |
