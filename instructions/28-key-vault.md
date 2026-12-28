@@ -252,7 +252,9 @@ The rest of the code is straight forward, get the connection string, connect to 
 
 1. Select **Windows**.
 
-1. Select an available Location.
+1. For the Location, select **West US 2**.
+
+    > &#128221; The Free (F1) plan has no quota in some regions, such as East US 2, and the deployment fails with a quota message. West US 2 and West Europe have quota. The web app can be in a different region than your resource group.
 
 1. Select  **+ Create a new App Service Plan**.
 
