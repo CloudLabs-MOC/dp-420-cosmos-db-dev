@@ -69,6 +69,8 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
 1. Go to the newly created **Azure Cosmos DB** account resource and navigate to the **Keys** pane.
 
+    ![](media/02-keys.png)
+
 1. This pane contains the connection details and credentials necessary to connect to the account from the SDK. Specifically:
 
     1. Record the value of the **URI** field. You will use this **endpoint** value later in this exercise.

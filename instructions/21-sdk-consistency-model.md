@@ -68,6 +68,8 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
 1. Go to the newly created **Azure Cosmos DB** account resource and navigate to the **Replicate data globally** pane.
 
+    ![](media/20-replicate-data-globally.png)
+
 1. In the **Replicate data globally** pane, add two extra read regions to the account and then **Save** your changes.
 
 1. Wait for the replication task to complete before continuing with this task.
@@ -77,6 +79,8 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 1. In the resource blade, navigate to the **Default consistency** pane.
 
 1. In the **Default consistency** pane, select the **Strong** option and then **Save** your changes.
+
+    ![](media/21-default-consistency.png)
 
 1. Wait for the change to the default consistency level to persist before continuing with this task.
 
@@ -116,6 +120,8 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 1. In the **Items** tab, observe the new item in the **Items** pane.
 
 1. In the resource blade, navigate to the **Keys** pane.
+
+    ![](media/02-keys.png)
 
 1. This pane contains the connection details and credentials necessary to connect to the account from the SDK. Specifically:
 

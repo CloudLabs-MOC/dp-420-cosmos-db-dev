@@ -68,6 +68,8 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
 1. Go to the newly created **Azure Cosmos DB** account resource and navigate to the **Replicate data globally** pane.
 
+    ![](media/20-replicate-data-globally.png)
+
 1. In the **Replicate data globally** pane, add at least one extra region to the account.
 
 1. Still within the **Replicate data globally** pane, enable **Multi-region writes** and then **Save** your changes.
@@ -95,6 +97,8 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 1. Back in the **Data Explorer** pane, expand the **cosmicworks** database node and then observe the **products** container node within the hierarchy.
 
 1. In the resource blade, navigate to the **Keys** pane.
+
+    ![](media/02-keys.png)
 
 1. This pane contains the connection details and credentials necessary to connect to the account from the SDK. Specifically:
 
