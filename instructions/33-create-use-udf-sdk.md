@@ -34,7 +34,7 @@ In this task, you will prepare your development environment for working with Azu
 
     ![](media/visualstudioo.png)
 
-4. Navigate to **C:\AllFiles\dp-420-cosmos-db-dev** select **dp-420-cosmos-db-dev** and click on **Select Folder**.
+4. Navigate to **C:\AllFiles\dp-420-cosmos-db-dev-main** select **dp-420-cosmos-db-dev-main** and click on **Select Folder**.
 
     ![06](media/New-image54.png)
 

@@ -31,11 +31,11 @@ In this lab, you will complete the following tasks:
     ![06](media/New-image50.png)
 
 
-1. Select the **file (1)** option on the top left of the screen, from the pane options, select **Open Folder (2)**. navigate to **C:\AllFiles\dp-420-cosmos-db-dev**.
+1. Select the **file (1)** option on the top left of the screen, from the pane options, select **Open Folder (2)**. navigate to **C:\AllFiles\dp-420-cosmos-db-dev-main**.
 
      ![06](media/New-image51.png)
 
-1. Navigate to **C:\AllFiles\dp-420-cosmos-db-dev** select **dp-420-cosmos-db-dev** and click on **Select Folder**.
+1. Navigate to **C:\AllFiles\dp-420-cosmos-db-dev-main** select **dp-420-cosmos-db-dev-main** and click on **Select Folder**.
 
     ![06](media/New-image54.png)
 

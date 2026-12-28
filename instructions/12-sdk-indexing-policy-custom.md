@@ -36,7 +36,7 @@ If you have not already cloned the lab code repository for **DP-420** to the env
 
 1.  Open a file, From the top-left options, Click on **file->Open Folder** and navigate to **C:\AllFiles**.
 
-1.  Select the folder **dp-420-cosmos-db-dev-stage** and Click on **Select Folder**.
+1.  Select the folder **dp-420-cosmos-db-dev-main** and Click on **Select Folder**.
 
 ### Task 2: Create a new indexing policy using the .NET SDK
 
