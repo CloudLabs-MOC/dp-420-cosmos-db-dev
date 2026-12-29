@@ -248,7 +248,9 @@ The rest of the code is straight forward, get the connection string, connect to 
 
 1. Select an existing Resource Group or create a new one if needed.
 
-1. Select **.NET 8 (LTS)**.
+1. Select **.NET 10 (LTS)**.
+
+    > &#128221; New web apps can no longer use .NET 8, because it is out of support. Use the latest LTS version that the list offers.
 
 1. Select **Windows**.
 
