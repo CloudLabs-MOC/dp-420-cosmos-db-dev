@@ -36,11 +36,11 @@ If you have not already cloned the lab code repository for **DP-420** to the env
 
 1.  Open a file, From the top-left options, Click on **file->Open Folder** and navigate to **C:\AllFiles**.
 
-1.  Select the folder **dp-420-cosmos-db-dev-stage** and Click on **Select Folder**.
+1.  Select the folder **dp-420-cosmos-db-dev-main** and Click on **Select Folder**.
 
 ### Task 2: Create a new indexing policy using the .NET SDK
 
-The .NET SDK contains a suite of classes related to the parent [Microsoft.Azure.Cosmos.IndexingPolicy][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.indexingpolicy] class to build new indexing policies in code.
+The .NET SDK contains a suite of classes related to the parent [Microsoft.Azure.Cosmos.IndexingPolicy][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.indexingpolicy] class to build new indexing policies in code.
 
 1. In **Visual Studio Code**, in the **Explorer** pane, browse to the **12-custom-index-policy** folder.
 
@@ -62,19 +62,19 @@ The .NET SDK contains a suite of classes related to the parent [Microsoft.Azure.
 
     > &#128221; For example, if your key is: **fDR2ci9QgkdkvERTQ==**, then the C# statement would be: **string key = "fDR2ci9QgkdkvERTQ==";**.
 
-1. Create a new variable of type [IndexingPolicy][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.indexingpolicy] named **policy** using the default empty constructor:
+1. Create a new variable of type [IndexingPolicy][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.indexingpolicy] named **policy** using the default empty constructor:
 
     ```
     IndexingPolicy policy = new ();
     ```
 
-1. Set the [IndexingMode][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.indexingpolicy.indexingmode] property of the **policy** variable to a value of [IndexingMode.Consistent][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.indexingmode#fields]:
+1. Set the [IndexingMode][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.indexingpolicy.indexingmode] property of the **policy** variable to a value of [IndexingMode.Consistent][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.indexingmode#fields]:
 
     ```
     policy.IndexingMode = IndexingMode.Consistent;
     ```
 
-1. Add a new object of type [ExcludedPath][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.excludedpath] with its [Path][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.excludedpath.path] property set to a value of **/*** to the [ExcludedPaths][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.indexingpolicy.excludedpaths] collection property in the **policy** variable:
+1. Add a new object of type [ExcludedPath][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.excludedpath] with its [Path][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.excludedpath.path] property set to a value of **/*** to the [ExcludedPaths][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.indexingpolicy.excludedpaths] collection property in the **policy** variable:
 
     ```
     policy.ExcludedPaths.Add(
@@ -82,7 +82,7 @@ The .NET SDK contains a suite of classes related to the parent [Microsoft.Azure.
     );
     ```
 
-1. Add a new object of type [IncludedPath][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.includedpath] with its [Path][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.includedpath.path] property set to a value of **/name/?** to the [IncludedPaths][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.indexingpolicy.includedpaths] collection property in the **policy** variable:
+1. Add a new object of type [IncludedPath][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.includedpath] with its [Path][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.includedpath.path] property set to a value of **/name/?** to the [IncludedPaths][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.indexingpolicy.includedpaths] collection property in the **policy** variable:
 
     ```
     policy.IncludedPaths.Add(
@@ -90,25 +90,25 @@ The .NET SDK contains a suite of classes related to the parent [Microsoft.Azure.
     );
     ```
 
-1. Create a new variable of type [ContainerProperties][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.containerproperties] named **options** passing in the values ``products`` and ``/categoryId`` as constructor parameters:
+1. Create a new variable of type [ContainerProperties][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.containerproperties] named **options** passing in the values ``products`` and ``/categoryId`` as constructor parameters:
 
     ```
     ContainerProperties options = new ("products", "/categoryId");
     ```
 
-1. Assign the **policy** variable to the [IndexingPolicy][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.containerproperties.indexingpolicy] property of the **options** variable:
+1. Assign the **policy** variable to the [IndexingPolicy][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.containerproperties.indexingpolicy] property of the **options** variable:
 
     ```
     options.IndexingPolicy = policy;
     ```
 
-1. Asynchronously invoke the [CreateContainerIfNotExistsAsync][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.database.createcontainerifnotexistsasync] method of the **database** variable passing in the **options** variable as a constructor parameter and storing the result in a variable of type [Container][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container] named **container**:
+1. Asynchronously invoke the [CreateContainerIfNotExistsAsync][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.database.createcontainerifnotexistsasync] method of the **database** variable passing in the **options** variable as a constructor parameter and storing the result in a variable of type [Container][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container] named **container**:
 
     ```
     Container container = await database.CreateContainerIfNotExistsAsync(options);
     ```
 
-1. Use the built-in **Console.WriteLine** static method to print the [Id][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.id] property of the Container class with a header titled **Container Created**:
+1. Use the built-in **Console.WriteLine** static method to print the [Id][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.id] property of the Container class with a header titled **Container Created**:
 
     ```
     Console.WriteLine($"Container Created [{container.Id}]");
@@ -148,7 +148,7 @@ The .NET SDK contains a suite of classes related to the parent [Microsoft.Azure.
 
 1. In **Visual Studio Code**, open the context menu for the **12-custom-index-policy** folder and then select **Open in Integrated Terminal** to open a new terminal instance.
 
-1. Build and run the project using the [dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run] command:
+1. Build and run the project using the [dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run] command:
 
     ```
     dotnet run
@@ -176,7 +176,7 @@ Just like with any other indexing policy, you can use the Data Explorer to view 
 
 1. In the **Data Explorer**, expand the **cosmicworks** database node, then observe the new **products** container node within the **API for NoSQL** navigation tree.
 
-1. Within the **products** container node of the **API for NoSQL** navigation tree, select **Scale & Settings**.
+1. Within the **products** container node of the **API for NoSQL** navigation tree, select **Scale & Settings**, then select the **Indexing Policy** tab.
 
 1. Observe the indexing policy within the **Indexing Policy** section:
 

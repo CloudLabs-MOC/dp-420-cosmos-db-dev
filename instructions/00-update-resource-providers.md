@@ -23,18 +23,18 @@ There are some resource providers that must be registered in your Azure subscrip
 1. In the blade for your subscription, in the **Settings** section, select **Resource providers**.
 
 1. In the list of resource providers, ensure the following providers are registered:
-    - [Microsoft.DocumentDB][docs.microsoft.com/azure/templates/microsoft.documentdb/databaseaccounts]
-    - [Microsoft.Insights][docs.microsoft.com/azure/templates/microsoft.insights/components]
-    - [Microsoft.KeyVault][docs.microsoft.com/azure/templates/microsoft.keyvault/vaults]
-    - [Microsoft.Search][docs.microsoft.com/azure/templates/microsoft.search/searchservices]
-    - [Microsoft.Web][docs.microsoft.com/azure/templates/microsoft.web/sites]
+    - [Microsoft.DocumentDB][learn.microsoft.com/azure/templates/microsoft.documentdb/databaseaccounts]
+    - [Microsoft.Insights][learn.microsoft.com/azure/templates/microsoft.insights/components]
+    - [Microsoft.KeyVault][learn.microsoft.com/azure/templates/microsoft.keyvault/vaults]
+    - [Microsoft.Search][learn.microsoft.com/azure/templates/microsoft.search/searchservices]
+    - [Microsoft.Web][learn.microsoft.com/azure/templates/microsoft.web/sites]
 
     > &#128221; If a provider is not registered, select that provider and then select **Register**.
 
 1. Close your web browser window or tab.
 
-[docs.microsoft.com/azure/templates/microsoft.documentdb/databaseaccounts]: https://docs.microsoft.com/azure/templates/microsoft.documentdb/databaseaccounts
-[docs.microsoft.com/azure/templates/microsoft.insights/components]: https://docs.microsoft.com/azure/templates/microsoft.insights/components
-[docs.microsoft.com/azure/templates/microsoft.keyvault/vaults]: https://docs.microsoft.com/azure/templates/microsoft.keyvault/vaults
-[docs.microsoft.com/azure/templates/microsoft.search/searchservices]: https://docs.microsoft.com/azure/templates/microsoft.search/searchservices
-[docs.microsoft.com/azure/templates/microsoft.web/sites]: https://docs.microsoft.com/azure/templates/microsoft.web/sites
+[learn.microsoft.com/azure/templates/microsoft.documentdb/databaseaccounts]: https://learn.microsoft.com/azure/templates/microsoft.documentdb/databaseaccounts
+[learn.microsoft.com/azure/templates/microsoft.insights/components]: https://learn.microsoft.com/azure/templates/microsoft.insights/components
+[learn.microsoft.com/azure/templates/microsoft.keyvault/vaults]: https://learn.microsoft.com/azure/templates/microsoft.keyvault/vaults
+[learn.microsoft.com/azure/templates/microsoft.search/searchservices]: https://learn.microsoft.com/azure/templates/microsoft.search/searchservices
+[learn.microsoft.com/azure/templates/microsoft.web/sites]: https://learn.microsoft.com/azure/templates/microsoft.web/sites

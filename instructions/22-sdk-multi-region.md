@@ -32,7 +32,7 @@ In this lab, you will complete the following tasks:
 
 3. Select the **file** option on the top left of the screen, from the pane options, select **Open Folder** and navigate to **C:\AllFiles**.
 
-4. Select the folder **dp-420-cosmos-db-dev** and click on **Select Folder**.
+4. Select the folder **dp-420-cosmos-db-dev-main** and click on **Select Folder**.
 
 ### Task 2: Create an Azure Cosmos DB for NoSQL account
 
@@ -52,8 +52,9 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
     | **Setting** | **Value** |
     | --- | --- |
+    | **Workload Type** | *Learning* |
     | **Subscription** | *Your existing Azure subscription* |
-    | **Resource group** | *DP-420-DeploymentID* |
+    | **Resource group** | *Cosmosdb-DeploymentID* |
     | **Account Name** | *Enter a globally unique name* |
     | **Location** | *Choose any available region* |
     | **Capacity mode** | *Provisioned throughput* |
@@ -66,6 +67,8 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 1. Wait for the deployment task to complete before continuing with this task.
 
 1. Go to the newly created **Azure Cosmos DB** account resource and navigate to the **Replicate data globally** pane.
+
+    ![](media/20-replicate-data-globally.png)
 
 1. In the **Replicate data globally** pane, add at least one extra region to the account.
 
@@ -95,6 +98,8 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
 1. In the resource blade, navigate to the **Keys** pane.
 
+    ![](media/02-keys.png)
+
 1. This pane contains the connection details and credentials necessary to connect to the account from the SDK. Specifically:
 
     1. Record the value of the **URI** field. You will use this **endpoint** value later in this exercise.
@@ -113,7 +118,7 @@ Using the credentials from the newly created account, you will connect with the 
 
     > **Note:** This command will open the terminal with the starting directory already set to the **22-sdk-multi-region** folder.
 
-1. Build the project using the [dotnet build][docs.microsoft.com/dotnet/core/tools/dotnet-build] command:
+1. Build the project using the [dotnet build][learn.microsoft.com/dotnet/core/tools/dotnet-build] command:
 
     ```
     dotnet build
@@ -129,7 +134,7 @@ Using the credentials from the newly created account, you will connect with the 
 
 1. Back in the **Explorer** pane of **Visual Studio Code**, open the **script.cs** code file.
 
-    > **Note:** The **[Microsoft.Azure.Cosmos][nuget.org/packages/microsoft.azure.cosmos/3.22.1]** library has already been pre-imported from NuGet.
+    > **Note:** The **[Microsoft.Azure.Cosmos][nuget.org/packages/microsoft.azure.cosmos/3.65.0]** library has already been pre-imported from NuGet.
 
 1. Locate the **string** variable named **endpoint**. Set its value to the **endpoint** of the Azure Cosmos DB account you created earlier.
   
@@ -153,7 +158,7 @@ Using the credentials from the newly created account, you will connect with the 
 
 The fluent **WithApplicationRegion** method is used to configure the preferred region for the subsequent operations using the builder class.
 
-1. Create a new instance of the [CosmosClientBuilder][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.fluent.cosmosclientbuilder] class named **builder** passing in the **endpoint** and **key** variables as constructor parameters:
+1. Create a new instance of the [CosmosClientBuilder][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.fluent.cosmosclientbuilder] class named **builder** passing in the **endpoint** and **key** variables as constructor parameters:
 
     ```
     CosmosClientBuilder builder = new (endpoint, key);
@@ -165,9 +170,9 @@ The fluent **WithApplicationRegion** method is used to configure the preferred r
     string region = "Brazil South"; 
     ```
 
-    > **Note:** Alternatively; you can use the [Microsoft.Azure.Cosmos.Regions][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.regions] static class which includes built-in string properties for various Azure regions.
+    > **Note:** Alternatively; you can use the [Microsoft.Azure.Cosmos.Regions][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.regions] static class which includes built-in string properties for various Azure regions.
 
-1. Invoke the [WithApplicationRegion][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.fluent.cosmosclientbuilder.withapplicationregion] method with a parameter of **region** and the [Build][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.fluent.cosmosclientbuilder.build] method fluently on the **builder** variable storing the result in a variable named **client** of type **CosmosClient** that is encapsulated within a using statement:
+1. Invoke the [WithApplicationRegion][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.fluent.cosmosclientbuilder.withapplicationregion] method with a parameter of **region** and the [Build][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.fluent.cosmosclientbuilder.build] method fluently on the **builder** variable storing the result in a variable named **client** of type **CosmosClient** that is encapsulated within a using statement:
 
     ```
     using CosmosClient client = builder
@@ -240,7 +245,7 @@ The fluent **WithApplicationRegion** method is used to configure the preferred r
 
 1. In **Visual Studio Code**, open the context menu for the **22-sdk-multi-region** folder and then select **Open in Integrated Terminal** to open a new terminal instance.
 
-1. Build and run the project using the **[dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run]** command:
+1. Build and run the project using the **[dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run]** command:
 
     ```
     dotnet run

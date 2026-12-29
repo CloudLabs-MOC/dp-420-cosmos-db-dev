@@ -38,7 +38,7 @@ In this lab, you will complete the following tasks:
 
 3. Select the **file** option on the top left of the screen, from the pane options, select **Open Folder** and navigate to **C:\AllFiles**.
 
-4. Select the folder **dp-420-cosmos-db-dev** and click on **Select Folder**.
+4. Select the folder **dp-420-cosmos-db-dev-main** and click on **Select Folder**.
 
 ### Task 2: Create an Azure Cosmos DB for NoSQL account
 
@@ -58,8 +58,9 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
     | **Setting** | **Value** |
     | --- | --- |
+    | **Workload Type** | *Learning* |
     | **Subscription** | *Your existing Azure subscription* |
-    | **Resource group** | *DP-420-DeploymentID* |
+    | **Resource group** | *Cosmosdb-DeploymentID* |
     | **Account Name** | *Enter a globally unique name* |
     | **Location** | *Choose any available region* |
     | **Capacity mode** | *Provisioned throughput* |
@@ -91,6 +92,10 @@ Before we create our web app, we will secure the Azure Cosmos DB account connect
     | **Resource group** | *Select an existing or create a new resource group* |
     | **Key vault name** | *Enter a globally unique name* |
     | **Region** | *Choose any available region* |
+
+1. Select the **Access configuration** tab and, for **Permission model**, select **Vault access policy**. You will grant the web app access with an access policy in a later task.
+
+    > &#128221; **Note**: New key vaults default to **Azure role-based access control**. Your lab account cannot create role assignments, so keep **Vault access policy** or the lab steps that use access policies will not work.
 
 1. Click on **Review + Create** and after validation get Success click on **Create**.
 
@@ -139,7 +144,7 @@ We'll create a webapp that will connect to the Azure Cosmos DB account and creat
 
 ### Task 5: Import the multiple missing libraries into the .NET script
 
-The .NET CLI includes an [add package][docs.microsoft.com/dotnet/core/tools/dotnet-add-package] command to import packages from a pre-configured package feed. A .NET installation uses NuGet as its default package feed.
+The .NET CLI includes an [add package][learn.microsoft.com/dotnet/core/tools/dotnet-add-package] command to import packages from a pre-configured package feed. A .NET installation uses NuGet as its default package feed.
 
 1. If you have not done so, in **Visual Studio Code**, in the **Explorer** pane, browse to the **28-key-vault** folder.
 
@@ -147,51 +152,51 @@ The .NET CLI includes an [add package][docs.microsoft.com/dotnet/core/tools/dotn
 
     > &#128221; This command will open the terminal with the starting directory already set to the **28-key-vault** folder.
 
-1. Add the [Microsoft.Azure.Cosmos][nuget.org/packages/microsoft.azure.cosmos/3.22.1] package from NuGet using the following command:
+1. Add the [Microsoft.Azure.Cosmos][nuget.org/packages/microsoft.azure.cosmos/3.65.0] package from NuGet using the following command:
 
     ```
-    dotnet add package Microsoft.Azure.Cosmos --version 3.22.1
+    dotnet add package Microsoft.Azure.Cosmos --version 3.65.0
     ```
 
-1. Add the [Newtonsoft.Json][nuget.org/packages/Newtonsoft.Json/13.0.1] package from NuGet using the following command:
+1. Add the [Newtonsoft.Json][nuget.org/packages/Newtonsoft.Json/13.0.3] package from NuGet using the following command:
 
     ```
-    dotnet add package Newtonsoft.Json --version 13.0.1
+    dotnet add package Newtonsoft.Json --version 13.0.3
     ```
 
-1. Add the [Microsoft.Azure.KeyVault][nuget.org/packages/Microsoft.Azure.KeyVault] package from NuGet using the following command:
+1. Add the [Azure.Identity][nuget.org/packages/Azure.Identity] package from NuGet using the following command:
 
     ```
-    dotnet add package Microsoft.Azure.KeyVault
+    dotnet add package Azure.Identity
     ```
 
-1. Add the [Microsoft.Azure.Services.AppAuthentication][nuget.org/packages/Microsoft.Azure.Services.AppAuthentication] package from NuGet using the following command:
+1. Add the [Azure.Security.KeyVault.Secrets][nuget.org/packages/Azure.Security.KeyVault.Secrets] package from NuGet using the following command:
 
     ```
-    dotnet add package Microsoft.Azure.Services.AppAuthentication
+    dotnet add package Azure.Security.KeyVault.Secrets
     ```
 
 ### Task 6: Adding the Secret Identifier to your webapp
 
 1. In visual studio, open the `.\Controllers\HomeControler.cs` file
 
-1. The **GetKeyVaultSecret** user-defined function will get the Azure Cosmos DB account secret. The function start in *line 98*, should look like the script below.
+1. The **GetKeyVaultSecret** user-defined function will get the Azure Cosmos DB account secret. The function, near the end of the file, should look like the script below.
 
 ```
         private static async Task<Tuple<bool,string>>  GetKeyVaultSecret()
         {
-            AzureServiceTokenProvider azureServiceTokenProvider = new AzureServiceTokenProvider("RunAs=App;");
-
             try
             {
-                var KVClient = new KeyVaultClient(
-                    new KeyVaultClient.AuthenticationCallback(azureServiceTokenProvider.KeyVaultTokenCallback));
+                // Parse the Secret Identifier URL into the vault address, secret name and version.
+                var secretId = new KeyVaultSecretIdentifier(new Uri("<Key Vault Secret Identifier>"));
 
-                var KeyVaultSecret = await KVClient.GetSecretAsync("<Key Vault Secret Identifier>")
+                // DefaultAzureCredential uses the web app's managed identity when it runs in Azure.
+                var KVClient = new SecretClient(secretId.VaultUri, new DefaultAzureCredential());
+
+                KeyVaultSecret keyVaultSecret = await KVClient.GetSecretAsync(secretId.Name, secretId.Version)
                     .ConfigureAwait(false);
 
-                return new Tuple<bool,string>(true, KeyVaultSecret.Value.ToString());
-
+                return new Tuple<bool,string>(true, keyVaultSecret.Value);
             }
             catch (Exception exp)
             {
@@ -203,14 +208,14 @@ The .NET CLI includes an [add package][docs.microsoft.com/dotnet/core/tools/dotn
 
 3. Let's review the important calls this function makes.
 
-    - In *line 100*, we define the token of the current web app. This token will be provided to the Azure Key Vault to identify what app is trying to access the vault. 
-    - In *line 104-105*, we prepare the *Key Vault Client* that will connect to the Azure Key Vault. Notice we send the webapp token as a parameter. 
-    - In *lines 107-108*, we provide the Key Vault Client with the URL address of our **Secret Identifier** which would return the secret stored in that key vault. 
+    - **KeyVaultSecretIdentifier** splits the **Secret Identifier** URL into the vault address, the secret name and the secret version.
+    - **DefaultAzureCredential** provides the identity of the current web app. When the app runs in Azure it uses the app's managed identity, which is what the Azure Key Vault uses to decide what app is trying to access the vault.
+    - **SecretClient** is the *Key Vault Client* that connects to the Azure Key Vault, and **GetSecretAsync** returns the secret stored in that key vault.
 
-1.  Before we can deploy our webapp, we still need to send the **Secret Identifier** URL.  On *line 107*, replace the string ***<Key Vault Secret Identifier>*** with the **Secret Identifier** URL we recorded in the *secret* section and save the file.
+1.  Before we can deploy our webapp, we still need to send the **Secret Identifier** URL.  In the **GetKeyVaultSecret** function, replace the string ***<Key Vault Secret Identifier>*** with the **Secret Identifier** URL we recorded in the *secret* section and save the file.
 
 ```
-        var KeyVaultSecret = await KVClient.GetSecretAsync("<Key Vault Secret Identifier>")
+                var secretId = new KeyVaultSecretIdentifier(new Uri("<Key Vault Secret Identifier>"));
 ```
 
 ### Task 7: (Optional) Install the Azure App Services Extension
@@ -243,11 +248,15 @@ The rest of the code is straight forward, get the connection string, connect to 
 
 1. Select an existing Resource Group or create a new one if needed.
 
-1. Select **.NET 6 (LTS)**.
+1. Select **.NET 10 (LTS)**.
+
+    > &#128221; New web apps can no longer use .NET 8, because it is out of support. Use the latest LTS version that the list offers.
 
 1. Select **Windows**.
 
-1. Select an available Location.
+1. For the Location, select **West US 2**.
+
+    > &#128221; The Free (F1) plan has no quota in some regions, such as East US 2, and the deployment fails with a quota message. West US 2 and West Europe have quota. The web app can be in a different region than your resource group.
 
 1. Select  **+ Create a new App Service Plan**.
 

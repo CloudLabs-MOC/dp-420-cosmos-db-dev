@@ -72,7 +72,7 @@ The **cosmosdb** command group contains basic commands to create and manage Azur
     az cosmosdb --help
     ```
 
-1. Create a new variable named **suffix** with the [Get-Random][docs.microsoft.com/powershell/module/microsoft.powershell.utility/get-random] PowerShell cmdlet using the following command:
+1. Create a new variable named **suffix** with the [Get-Random][learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-random] PowerShell cmdlet using the following command:
 
     ```
     $suffix=Get-Random -Maximum 1000000
@@ -199,7 +199,7 @@ The Azure CLI can be used to migrate a container between manual and autoscale pr
     az cosmosdb sql container throughput show --name "products" --query "resource.minimumThroughput" --output "tsv" --database-name "cosmicworks" --account-name $accountName --resource-group $resourceGroup
     ```
 
-1. Update the maximum autoscale throughput of the **products** container from the default value of **4,000** to a new value of **5,000** using the following command:
+1. Update the maximum autoscale throughput of the **products** container from the default value of **1,000** to a new value of **5,000** using the following command:
 
     ```
     az cosmosdb sql container throughput update --name "products" --max-throughput 5000 --database-name "cosmicworks" --account-name $accountName --resource-group $resourceGroup
@@ -225,7 +225,7 @@ The Azure CLI can be used to migrate a container between manual and autoscale pr
 
 1. Close your web browser window or tab.
 
-[docs.microsoft.com/powershell/module/microsoft.powershell.utility/get-random]: https://docs.microsoft.com/powershell/module/microsoft.powershell.utility/get-random
+[learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-random]: https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-random
 
 ### Review
 

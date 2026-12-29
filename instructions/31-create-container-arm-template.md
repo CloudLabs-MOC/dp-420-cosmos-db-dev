@@ -33,7 +33,7 @@ In this lab, you will complete the following tasks:
 
 3. Select the **file** option on the top left of the screen, from the pane options, select **Open Folder** and navigate to **C:\AllFiles**.
 
-4. Select the folder **dp-420-cosmos-db-dev** and click on **Select Folder**.
+4. Select the folder **dp-420-cosmos-db-dev-main** and click on **Select Folder**.
 
 ### Task 2: Create Azure Cosmos DB for NoSQL resources using Azure Resource Manager templates
 
@@ -137,7 +137,7 @@ The **Microsoft.DocumentDB** resource provider in Azure Resource Manager makes i
     echo $resourceGroup
     ```
 
-1. Deploy the Azure Resource Manager template using the [az deployment group create][docs.microsoft.com/cli/azure/deployment/group] command:
+1. Deploy the Azure Resource Manager template using the [az deployment group create][learn.microsoft.com/cli/azure/deployment/group] command:
 
     ```
     az deployment group create --name "arm-deploy-account" --resource-group $resourceGroup --template-file .\deploy.json

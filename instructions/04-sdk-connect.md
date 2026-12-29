@@ -132,7 +132,7 @@ The NuGet website contains a searchable index of packages that are available to 
 ## Task 4: Import the Microsoft.Azure.Cosmos library into a .NET project
 In this task, you will open Visual Studio Code and navigate to your project directory. Then, you will access the integrated terminal and execute a command to import the Microsoft.Azure.Cosmos library into your .NET project. This library will allow you to interact with Azure Cosmos DB.
 
-The .NET CLI includes an [add package] [docs.microsoft.com/dotnet/core/tools/dotnet-add-package] command to import packages from a pre-configured package feed. A .NET installation uses NuGet as its default package feed.
+The .NET CLI includes an [add package] [learn.microsoft.com/dotnet/core/tools/dotnet-add-package] command to import packages from a pre-configured package feed. A .NET installation uses NuGet as its default package feed.
      
 1. Open the **Visual Studio Code**.
 
@@ -160,7 +160,7 @@ The .NET CLI includes an [add package] [docs.microsoft.com/dotnet/core/tools/dot
 
 In this task, you will connect to your Azure Cosmos DB account using the Microsoft.Azure.Cosmos library. You'll open the script.cs file in Visual Studio Code, define variables for the account's endpoint and key, and create a CosmosClient instance. Then, you'll retrieve and print the account name and primary region to the console, before saving the file.
 
-Once the Azure Cosmos DB library from the Azure SDK for .NET has been imported, you can immediately use its classes within the [Microsoft.Azure.Cosmos] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos] namespace to connect to an Azure Cosmos DB for NoSQL account. The [CosmosClient] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.cosmosclient] class is the core class that is used to make the initial connection to an Azure Cosmos DB for NoSQL account.
+Once the Azure Cosmos DB library from the Azure SDK for .NET has been imported, you can immediately use its classes within the [Microsoft.Azure.Cosmos] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos] namespace to connect to an Azure Cosmos DB for NoSQL account. The [CosmosClient] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.cosmosclient] class is the core class that is used to make the initial connection to an Azure Cosmos DB for NoSQL account.
 
 1. In **Visual Studio Code**, in the **04-sdk-connect (1)** folder open the empty **script.cs (2)** code file.
 
@@ -172,7 +172,7 @@ Once the Azure Cosmos DB library from the Azure SDK for .NET has been imported, 
       using System;
       using System.Linq;
       ```
-1. Add a using block for the [Microsoft.Azure.Cosmos] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos] namespace:
+1. Add a using block for the [Microsoft.Azure.Cosmos] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos] namespace:
    
       ```
       using Microsoft.Azure.Cosmos;
@@ -191,22 +191,22 @@ Once the Azure Cosmos DB library from the Azure SDK for .NET has been imported, 
       ```
       >**Note**: For example, if your key is: **fDR2ci9QgkdkvERTQ==**, then the C# statement would be: **string key = "fDR2ci9QgkdkvERTQ==";**.
 
-1. Add a new variable named **client** of type [CosmosClient] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.cosmosclient] using the **endpoint** and **key** variables in the constructor:
+1. Add a new variable named **client** of type [CosmosClient] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.cosmosclient] using the **endpoint** and **key** variables in the constructor:
    
       ```
       CosmosClient client = new (endpoint, key);
       ```
-1. Add a new variable named **account** of type [AccountProperties] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.accountproperties] using the asynchronous result of invoking the [ReadAccountAsync] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.cosmosclient.readaccountasync] method of the **client** variable:
+1. Add a new variable named **account** of type [AccountProperties] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.accountproperties] using the asynchronous result of invoking the [ReadAccountAsync] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.cosmosclient.readaccountasync] method of the **client** variable:
    
       ```
       AccountProperties account = await client.ReadAccountAsync();
       ```
-1. Use the built-in **Console.WriteLine** static method to print the [Id] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.accountproperties.id] property of the AccountProperties class with a header titled **Account Name**:
+1. Use the built-in **Console.WriteLine** static method to print the [Id] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.accountproperties.id] property of the AccountProperties class with a header titled **Account Name**:
 
       ```
       Console.WriteLine($"Account Name:\t{account.Id}");
       ```
-1. Use the built-in **Console.WriteLine** static method to query the [WritableRegions] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.accountproperties.writableregions] property of the AccountProperties class and then print the [Name] [docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.accountregion.name] property of the first result with a header titled **Primary Region**:
+1. Use the built-in **Console.WriteLine** static method to query the [WritableRegions] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.accountproperties.writableregions] property of the AccountProperties class and then print the [Name] [learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.accountregion.name] property of the first result with a header titled **Primary Region**:
     
       ```
       Console.WriteLine($"Primary Region:\t{account.WritableRegions.FirstOrDefault()?.Name}");
@@ -243,7 +243,7 @@ Now that the .NET code to connect to the Azure Cosmos DB for NoSQL account is co
 
     ![06](media/2.png)
 
-2. Build and run the project using the [dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run] command:
+2. Build and run the project using the [dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run] command:
 
       ```
       dotnet run

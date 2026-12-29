@@ -32,11 +32,11 @@ In this task, you will prepare your development environment for working with Azu
 
    ![06](media/New-image50.png)
 
-3. Select the **file** option on the top left of the screen, from the pane options, select **Open Folder**. navigate to **C:\AllFiles\dp-420-cosmos-db-dev**.
+3. Select the **file** option on the top left of the screen, from the pane options, select **Open Folder**. navigate to **C:\AllFiles\dp-420-cosmos-db-dev-main**.
 
    ![06](media/New-image51.png)
 
-4. Navigate to **C:\AllFiles\dp-420-cosmos-db-dev** select **dp-420-cosmos-db-dev** and click on **Select Folder**.
+4. Navigate to **C:\AllFiles\dp-420-cosmos-db-dev-main** select **dp-420-cosmos-db-dev-main** and click on **Select Folder**.
 
     ![06](media/New-image54.png)
 
@@ -136,7 +136,7 @@ In this task, you will run a pre-built .NET application that inserts a large JSO
 
       > **Note:** This command will open the terminal with the starting directory already set to the **23-index-optimization** folder.
 
-1. Build the project using the [dotnet build][docs.microsoft.com/dotnet/core/tools/dotnet-build] command:
+1. Build the project using the [dotnet build][learn.microsoft.com/dotnet/core/tools/dotnet-build] command:
 
       ```
       dotnet build
@@ -168,14 +168,14 @@ In this task, you will run a pre-built .NET application that inserts a large JSO
 
 1. In **Visual Studio Code**, right-click on the **23-index-optimization** folder and then select **Open in Integrated Terminal** to open a new terminal instance.
 
-1. Build and run the project using the **[dotnet run] [docs.microsoft.com/dotnet/core/tools/dotnet-run]** command:
+1. Build and run the project using the **[dotnet run] [learn.microsoft.com/dotnet/core/tools/dotnet-run]** command:
 
       ```
       dotnet run
       ```
 1. Observe the output from the terminal. The item's unique identifier and the operation's request charge (in RUs) should be printed to the console.
 
-1. Build and run the project at least two more times using the **[dotnet run] [docs.microsoft.com/dotnet/core/tools/dotnet-run]** command. Observe the RU charge in the 
+1. Build and run the project at least two more times using the **[dotnet run] [learn.microsoft.com/dotnet/core/tools/dotnet-run]** command. Observe the RU charge in the 
    console output:
 
       ```
@@ -198,9 +198,11 @@ In this task, you will assume that our future queries focus primarily on the nam
 
 1. Within the **Azure Cosmos DB** account resource, navigate to the **Data Explorer** pane.
 
-1. In the **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node, and then select **Settings**.
+1. In the **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node, and then select **Scale & Settings**.
 
-1. In the **Settings** tab, navigate to the **Indexing Policy** section.
+1. In the **Scale & Settings** pane, select the **Indexing Policy** tab.
+
+    ![](media/24-indexing-policy.png)
 
 1. Observe the default indexing policy:
 
@@ -248,7 +250,7 @@ In this task, you will assume that our future queries focus primarily on the nam
 
 1. Return to **Visual Studio Code**. Return to the open terminal.
 
-1. Build and run the project at least two more times using the **[dotnet run] [docs.microsoft.com/dotnet/core/tools/dotnet-run]** command. Observe the new RU charge in the console output, which should be significantly less than the original charge. Since you are not indexing all the item properties, your writes' cost is  significantly lower when updating the index. This, however, can cost you greatly if your reads will need to query on properties that are not indexed.
+1. Build and run the project at least two more times using the **[dotnet run] [learn.microsoft.com/dotnet/core/tools/dotnet-run]** command. Observe the new RU charge in the console output, which should be significantly less than the original charge. Since you are not indexing all the item properties, your writes' cost is  significantly lower when updating the index. This, however, can cost you greatly if your reads will need to query on properties that are not indexed.
 
    ```
    dotnet run
@@ -258,7 +260,7 @@ In this task, you will assume that our future queries focus primarily on the nam
 
 1. Return to your web browser.
 
-     >**Note:** If the **Indexing Policy** page is not open, go to **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node,     select **Settings** and navigate to the **Indexing Policy** section.
+     >**Note:** If the **Indexing Policy** page is not open, go to **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node,     select **Scale & Settings**, and then select the **Indexing Policy** tab.
 
 1. Replace the indexing policy with this modified JSON object and then **Save** the changes:
 
@@ -272,7 +274,7 @@ In this task, you will assume that our future queries focus primarily on the nam
 
 1. Return to **Visual Studio Code**. Return to the open terminal.
 
-1. Build and run the project at least two more times using the **[dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run]** command. Observe the new RU charge in    the console output, which should be much less than the original charge.  How can this be? Since this script measures the RUs when you write the item, by choosing to    have no index, there is no overhead in maintaining that index. The flip side to this is that while your writes will generate fewer RUs, your reads will be very costly.
+1. Build and run the project at least two more times using the **[dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run]** command. Observe the new RU charge in    the console output, which should be much less than the original charge.  How can this be? Since this script measures the RUs when you write the item, by choosing to    have no index, there is no overhead in maintaining that index. The flip side to this is that while your writes will generate fewer RUs, your reads will be very costly.
 
    ```
    dotnet run

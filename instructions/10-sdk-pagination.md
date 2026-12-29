@@ -31,7 +31,7 @@ In this lab, you will complete the following tasks:
 
 3. Select the **file** option on the top left of the screen, from the pane options, select **Open Folder** and navigate to **C:\AllFiles**.
 
-4. Select the folder **dp-420-cosmos-db-dev** and click on **Select Folder**.
+4. Select the folder **dp-420-cosmos-db-dev-main** and click on **Select Folder**.
 
 ### Task 2: Seed the Azure Cosmos DB for NoSQL account with data
 
@@ -42,7 +42,7 @@ The [cosmicworks][nuget.org/packages/cosmicworks] command-line tool deploys samp
 1. Install the [cosmicworks][nuget.org/packages/cosmicworks] command-line tool for global use on your machine.
 
     ```
-    dotnet tool install --global cosmicworks
+    dotnet tool install cosmicworks --global --version 2.*
     ```
 
     >**Note**: This command may take a couple of minutes to complete. This command will output the warning message (*Tool 'cosmicworks' is already installed') if you have already installed the latest version of this tool in the past.
@@ -51,16 +51,12 @@ The [cosmicworks][nuget.org/packages/cosmicworks] command-line tool deploys samp
 
     | **Option** | **Value** |
     | --- | --- |
-    | **--endpoint** | *The endpoint value you copied earlier in this lab* |
-    | **--key** | *The key value you coped earlier in this lab* |
-    | **--datasets** | *product* |
+    | **--connection-string** | *The Primary Connection String value you copied earlier in this lab* |
 
     ```
-    cosmicworks --endpoint <cosmos-endpoint> --key <cosmos-key> --datasets product
+    cosmicworks --connection-string "<CONNECTION_STRING>" --disable-hierarchical-partition-keys
     ```
 
-    >**Note**: For example, if your endpoint is: **https&shy;://dp420.documents.azure.com:443/** and your key is: **fDR2ci9QgkdkvERTQ==**, then the command would be:
-    > ``cosmicworks --endpoint https://dp420.documents.azure.com:443/ --key fDR2ci9QgkdkvERTQ== --datasets product``
 
 1. Wait for the **cosmicworks** command to finish populating the account with a database, container, and items.
 
@@ -100,31 +96,31 @@ When processing query results, you must make sure your code progresses through a
     string sql = "SELECT p.id, p.name, p.price FROM products p ";
     ```
 
-1. Create a new variable of type [QueryDefinition][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.querydefinition] passing in the **sql** variable as a parameter to the constructor:
+1. Create a new variable of type [QueryDefinition][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.querydefinition] passing in the **sql** variable as a parameter to the constructor:
 
     ```
     QueryDefinition query = new (sql);
     ```
 
-1. Create a new variable of type [QueryRequestOptions][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.queryrequestoptions] named **options** using the default empty constructor:
+1. Create a new variable of type [QueryRequestOptions][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.queryrequestoptions] named **options** using the default empty constructor:
 
     ```
     QueryRequestOptions options = new ();
     ```
 
-1. Set the [MaxItemCount][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.queryrequestoptions.maxitemcount] property of the **options** variable to a value of **50**:
+1. Set the [MaxItemCount][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.queryrequestoptions.maxitemcount] property of the **options** variable to a value of **50**:
 
     ```
     options.MaxItemCount = 50;
     ```
 
-1. Create a new variable named **iterator** of type [FeedIterator<>][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1] by invoking the generic [GetItemQueryIterator][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.getitemqueryiterator] method of the [Container][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container] class passing in the **query** and **options** variables as parameters:
+1. Create a new variable named **iterator** of type [FeedIterator<>][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1] by invoking the generic [GetItemQueryIterator][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.getitemqueryiterator] method of the [Container][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container] class passing in the **query** and **options** variables as parameters:
 
     ```
     FeedIterator<Product> iterator = container.GetItemQueryIterator<Product>(query, requestOptions: options);
     ```
 
-1. Create a **while** loop that checks the [HasMoreResults][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1.hasmoreresults] property of the **iterator** variable:
+1. Create a **while** loop that checks the [HasMoreResults][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1.hasmoreresults] property of the **iterator** variable:
 
     ```
     while (iterator.HasMoreResults)
@@ -133,7 +129,7 @@ When processing query results, you must make sure your code progresses through a
     }
     ```
 
-1. Within the **while** loop, asynchronously invoke the [ReadNextAsync][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1.readnextasync] method of the **iterator** variable storing the result in a variable named **products** of generic type [FeedResponse][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.feedresponse-1] using the **Product** class:
+1. Within the **while** loop, asynchronously invoke the [ReadNextAsync][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1.readnextasync] method of the **iterator** variable storing the result in a variable named **products** of generic type [FeedResponse][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.feedresponse-1] using the **Product** class:
 
     ```
     FeedResponse<Product> products = await iterator.ReadNextAsync();
@@ -180,7 +176,7 @@ When processing query results, you must make sure your code progresses through a
 
     Database database = await client.CreateDatabaseIfNotExistsAsync("cosmicworks");
 
-    Container container = await database.CreateContainerIfNotExistsAsync("products", "/categoryId");
+    Container container = await database.CreateContainerIfNotExistsAsync("products", "/category/name");
 
     string sql = "SELECT p.id, p.name, p.price FROM products p ";
     QueryDefinition query = new (sql);
@@ -207,7 +203,7 @@ When processing query results, you must make sure your code progresses through a
 
 1. In **Visual Studio Code**, open the context menu for the **10-paginate-results-sdk** folder and then select **Open in Integrated Terminal** to open a new terminal instance.
 
-1. Build and run the project using the [dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run] command:
+1. Build and run the project using the [dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run] command:
 
     ```
     dotnet run
@@ -222,16 +218,16 @@ When processing query results, you must make sure your code progresses through a
 1. Close **Visual Studio Code**.
 
 [code.visualstudio.com/docs/getstarted]: https://code.visualstudio.com/docs/getstarted/tips-and-tricks
-[docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container]: https://docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container
-[docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.getitemqueryiterator]: https://docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.getitemqueryiterator
-[docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1]: https://docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1
-[docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1.hasmoreresults]: https://docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1.hasmoreresults
-[docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1.readnextasync]: https://docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1.readnextasync
-[docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.feedresponse-1]: https://docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.feedresponse-1
-[docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.querydefinition]: https://docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.querydefinition
-[docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.queryrequestoptions]: https://docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.queryrequestoptions
-[docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.queryrequestoptions.maxitemcount]: https://docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.queryrequestoptions.maxitemcount
-[docs.microsoft.com/dotnet/core/tools/dotnet-run]: https://docs.microsoft.com/dotnet/core/tools/dotnet-run
+[learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container]: https://learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container
+[learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.getitemqueryiterator]: https://learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.getitemqueryiterator
+[learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1]: https://learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1
+[learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1.hasmoreresults]: https://learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1.hasmoreresults
+[learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1.readnextasync]: https://learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.feediterator-1.readnextasync
+[learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.feedresponse-1]: https://learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.feedresponse-1
+[learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.querydefinition]: https://learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.querydefinition
+[learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.queryrequestoptions]: https://learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.queryrequestoptions
+[learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.queryrequestoptions.maxitemcount]: https://learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.queryrequestoptions.maxitemcount
+[learn.microsoft.com/dotnet/core/tools/dotnet-run]: https://learn.microsoft.com/dotnet/core/tools/dotnet-run
 [nuget.org/packages/cosmicworks]: https://www.nuget.org/packages/cosmicworks/
 
 ### Review

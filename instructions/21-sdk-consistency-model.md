@@ -32,7 +32,7 @@ In this lab, you will complete the following tasks:
 
 3. Select the **file** option on the top left of the screen, from the pane options, select **Open Folder** and navigate to **C:\AllFiles**.
 
-4. Select the folder **dp-420-cosmos-db-dev** and click on **Select Folder**.
+4. Select the folder **dp-420-cosmos-db-dev-main** and click on **Select Folder**.
 
 ### Task 2: Create an Azure Cosmos DB for NoSQL account
 
@@ -52,8 +52,9 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
     | **Setting** | **Value** |
     | --- | --- |
+    | **Workload Type** | *Learning* |
     | **Subscription** | *Your existing Azure subscription* |
-    | **Resource group** | *DP-420-DeploymentID* |
+    | **Resource group** | *Cosmosdb-DeploymentID* |
     | **Account Name** | *Enter a globally unique name* |
     | **Location** | *Choose any available region* |
     | **Capacity mode** | *Provisioned throughput* |
@@ -67,6 +68,8 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
 1. Go to the newly created **Azure Cosmos DB** account resource and navigate to the **Replicate data globally** pane.
 
+    ![](media/20-replicate-data-globally.png)
+
 1. In the **Replicate data globally** pane, add two extra read regions to the account and then **Save** your changes.
 
 1. Wait for the replication task to complete before continuing with this task.
@@ -76,6 +79,8 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 1. In the resource blade, navigate to the **Default consistency** pane.
 
 1. In the **Default consistency** pane, select the **Strong** option and then **Save** your changes.
+
+    ![](media/21-default-consistency.png)
 
 1. Wait for the change to the default consistency level to persist before continuing with this task.
 
@@ -116,6 +121,8 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
 1. In the resource blade, navigate to the **Keys** pane.
 
+    ![](media/02-keys.png)
+
 1. This pane contains the connection details and credentials necessary to connect to the account from the SDK. Specifically:
 
     1. Record the value of the **URI** field. You will use this **endpoint** value later in this exercise.
@@ -134,7 +141,7 @@ Using the credentials from the newly created account, you will connect with the 
 
     > **Note:** This command will open the terminal with the starting directory already set to the **21-sdk-consistency-model** folder.
 
-1. Build the project using the [dotnet build][docs.microsoft.com/dotnet/core/tools/dotnet-build] command:
+1. Build the project using the [dotnet build][learn.microsoft.com/dotnet/core/tools/dotnet-build] command:
 
     ```
     dotnet build
@@ -150,7 +157,7 @@ Using the credentials from the newly created account, you will connect with the 
 
 1. Back in the **Explorer** pane of **Visual Studio Code**, open the **script.cs** code file.
 
-    > **Note:** The **[Microsoft.Azure.Cosmos][nuget.org/packages/microsoft.azure.cosmos/3.22.1]** library has already been pre-imported from NuGet.
+    > **Note:** The **[Microsoft.Azure.Cosmos][nuget.org/packages/microsoft.azure.cosmos/3.65.0]** library has already been pre-imported from NuGet.
 
 1. Locate the **string** variable named **endpoint**. Set its value to the **endpoint** of the Azure Cosmos DB account you created earlier.
   
@@ -230,7 +237,7 @@ The **ItemRequestOptions** class contains configuration properties on a per-requ
 
 1. In **Visual Studio Code**, open the context menu for the **21-sdk-consistency-model** folder and then select **Open in Integrated Terminal** to open a new terminal instance.
 
-1. Build and run the project using the **[dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run]** command:
+1. Build and run the project using the **[dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run]** command:
 
     ```
     dotnet run
@@ -252,7 +259,7 @@ The **ItemRequestOptions** class contains configuration properties on a per-requ
     Console.WriteLine($"Request Charge:\t{response.RequestCharge:0.00} RUs");
     ```
 
-1. Create a new variable named **options** of type [ItemRequestOptions][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.itemrequestoptions] setting the [ConsistencyLevel][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.itemrequestoptions.consistencylevel] property to the [ConsistencyLevel.Eventual][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.consistencylevel] enum value:
+1. Create a new variable named **options** of type [ItemRequestOptions][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.itemrequestoptions] setting the [ConsistencyLevel][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.itemrequestoptions.consistencylevel] property to the [ConsistencyLevel.Eventual][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.consistencylevel] enum value:
 
     ```
     ItemRequestOptions options = new()
@@ -304,7 +311,7 @@ The **ItemRequestOptions** class contains configuration properties on a per-requ
 
 1. In **Visual Studio Code**, open the context menu for the **21-sdk-consistency-model** folder and then select **Open in Integrated Terminal** to open a new terminal instance.
 
-1. Build and run the project using the **[dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run]** command:
+1. Build and run the project using the **[dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run]** command:
 
     ```
     dotnet run

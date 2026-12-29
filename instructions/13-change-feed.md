@@ -34,7 +34,7 @@ If you have not already cloned the lab code repository for **DP-420** to the env
 
 1.  Open a file, From the top-left options, Click on **file->Open Folder** and navigate to **C:\AllFiles**.
 
-1.  Select the folder **dp-420-cosmos-db-dev-stage** and Click on **Select Folder**.
+1.  Select the folder **dp-420-cosmos-db-dev-main** and Click on **Select Folder**.
 
 ### Task 2: Create an Azure Cosmos DB for NoSQL account
 
@@ -54,6 +54,7 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
     | **Setting** | **Value** |
     | --- | --- |
+    | **Workload Type** | *Learning* |
     | **Subscription** | *Your existing Azure subscription* |
     | **Resource group** | *Select an existing resource group* |
     | **Account Name** | *Enter a globally unique name* |
@@ -67,6 +68,8 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 1. Wait for the deployment task to complete before continuing with this task.
 
 1. Go to the newly created **Azure Cosmos DB** account resource and navigate to the **Keys** pane.
+
+    ![](media/02-keys.png)
 
 1. This pane contains the connection details and credentials necessary to connect to the account from the SDK. Specifically:
 
@@ -152,7 +155,7 @@ The **Microsoft.Azure.Cosmos.Container** class ships with a series of methods to
     Container leaseContainer = client.GetContainer("cosmicworks", "productslease");
     ```
 
-1. Create a new delegate variable named **handleChanges** of type [ChangesHandler<>][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.changefeedhandler-1] using an empty asynchronous anonymous function that has two input parameters:
+1. Create a new delegate variable named **handleChanges** of type [ChangesHandler<>][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.changefeedhandler-1] using an empty asynchronous anonymous function that has two input parameters:
 
     1. A parameter named **changes** of type **IReadOnlyCollection\<Product\>**.
 
@@ -186,7 +189,7 @@ The **Microsoft.Azure.Cosmos.Container** class ships with a series of methods to
     await Console.Out.WriteLineAsync($"Detected Operation:\t[{product.id}]\t{product.name}");
     ```
 
-1. Outside of the foreach loop and anonymous function, create a new variable named **builder** that stores the result of invoking [GetChangeFeedProcessorBuilder<>][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.getchangefeedprocessorbuilder] on the **sourceContainer** variable using the following parameters:
+1. Outside of the foreach loop and anonymous function, create a new variable named **builder** that stores the result of invoking [GetChangeFeedProcessorBuilder<>][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.container.getchangefeedprocessorbuilder] on the **sourceContainer** variable using the following parameters:
 
     | **Parameter** | **Value** |
     | --- | --- |
@@ -200,7 +203,7 @@ The **Microsoft.Azure.Cosmos.Container** class ships with a series of methods to
     );
     ```
 
-1. Invoke the [WithInstanceName][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessorbuilder.withinstancename] method with a parameter of **consoleApp**, the [WithLeaseContainer][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessorbuilder.withleasecontainer] method with a parameter of **leaseContainer**, and the [Build][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessorbuilder.build] method fluently on the **builder** variable storing the result in a variable named **processor** of type [ChangeFeedProcessor][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessor]:
+1. Invoke the [WithInstanceName][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessorbuilder.withinstancename] method with a parameter of **consoleApp**, the [WithLeaseContainer][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessorbuilder.withleasecontainer] method with a parameter of **leaseContainer**, and the [Build][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessorbuilder.build] method fluently on the **builder** variable storing the result in a variable named **processor** of type [ChangeFeedProcessor][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessor]:
 
     ```
     ChangeFeedProcessor processor = builder
@@ -209,7 +212,7 @@ The **Microsoft.Azure.Cosmos.Container** class ships with a series of methods to
         .Build();
     ```
 
-1. Asynchronously invoke the [StartAsync][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessor.startasync] of the **processor** variable:
+1. Asynchronously invoke the [StartAsync][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessor.startasync] of the **processor** variable:
 
     ```
     await processor.StartAsync();
@@ -223,7 +226,7 @@ The **Microsoft.Azure.Cosmos.Container** class ships with a series of methods to
     Console.ReadKey();  
     ```
 
-1. Asynchronously invoke the [StopAsync][docs.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessor.stopasync] of the **processor** variable:
+1. Asynchronously invoke the [StopAsync][learn.microsoft.com/dotnet/api/microsoft.azure.cosmos.changefeedprocessor.stopasync] of the **processor** variable:
 
     ```
     await processor.StopAsync();
@@ -277,7 +280,7 @@ The **Microsoft.Azure.Cosmos.Container** class ships with a series of methods to
 
 1. In **Visual Studio Code**, open the context menu for the **13-change-feed** folder and then select **Open in Integrated Terminal** to open a new terminal instance.
 
-1. Build and run the project using the [dotnet run][docs.microsoft.com/dotnet/core/tools/dotnet-run] command:
+1. Build and run the project using the [dotnet run][learn.microsoft.com/dotnet/core/tools/dotnet-run] command:
 
     ```
     dotnet run
@@ -296,7 +299,7 @@ You will use a command-line utility that creates a **cosmicworks** database and 
 1. Install the [cosmicworks][nuget.org/packages/cosmicworks] command-line tool for global use on your machine.
 
     ```
-    dotnet tool install --global cosmicworks
+    dotnet tool install cosmicworks --global --version 2.*
     ```
 
     > &#128161; This command may take a couple of minutes to complete. This command will output the warning message (*Tool 'cosmicworks' is already installed') if you have already installed the latest version of this tool in the past.
@@ -305,16 +308,12 @@ You will use a command-line utility that creates a **cosmicworks** database and 
 
     | **Option** | **Value** |
     | --- | --- |
-    | **--endpoint** | *The endpoint value you copied earlier in this lab* |
-    | **--key** | *The key value you coped earlier in this lab* |
-    | **--datasets** | *product* |
+    | **--connection-string** | *The Primary Connection String value you copied earlier in this lab* |
 
     ```
-    cosmicworks --endpoint <cosmos-endpoint> --key <cosmos-key> --datasets product
+    cosmicworks --connection-string "<CONNECTION_STRING>" --disable-hierarchical-partition-keys
     ```
 
-    > &#128221; For example, if your endpoint is: **https&shy;://dp420.documents.azure.com:443/** and your key is: **fDR2ci9QgkdkvERTQ==**, then the command would be:
-    > ``cosmicworks --endpoint https://dp420.documents.azure.com:443/ --key fDR2ci9QgkdkvERTQ== --datasets product``
     
     >**Note**: If your getting error, close the visual studio code and reopen it and try to run the command once again.
 

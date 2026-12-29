@@ -41,6 +41,7 @@ Let’s start simple by creating a serverless account. There’s not much to con
     | --- | --- |
     | **Subscription** | *Your existing Azure subscription* |
     | **Resource Group** | *Select an existing resource group.* |
+    | **Workload Type** | *Learning* |
     | **Account Name** | *Enter a globally unique name* |
     | **Location** | *Choose any available region* |
     | **Capacity mode** | *Select Serverless* |
@@ -97,6 +98,7 @@ Now, we are going to create a provisioned throughput account with more tradition
     | --- | --- |
     | **Subscription** | *Your existing Azure subscription* |
     | **Resource Group** | *Select an existing resource group.* |
+    | **Workload Type** | *Learning* |
     | **Account Name** | *cosmosdb420-XXXXXX* |
     | **Location** | *Choose any available region* |
     | **Capacity mode** | *Select provisioned throughput* |
@@ -153,6 +155,8 @@ Now, we are going to create a provisioned throughput account with more tradition
 
 1. Back in the **Data Explorer** pane, observe the **manualthroughputdb** database node within the hierarchy.
 
+    ![](media/02-manualthroughputdb-scale.png)
+
 1. In the **Data Explorer** pane, select **New Container**.
 
 1. In the **New Container** popup, enter the following values for each setting, and then select **OK**:
@@ -168,6 +172,8 @@ Now, we are going to create a provisioned throughput account with more tradition
 
 1. Back in the **Data Explorer** pane, expand the **manualthroughputdb** database node and then observe the **childcontainer** container node within the hierarchy.
 
+    ![](media/02-childcontainer-scale.png)
+
 1. Go to the newly created **Azure Cosmos DB** account resource and navigate to the **Keys** pane.
 
 1. This pane contains the connection details and credentials necessary to connect to the account from the SDK. Specifically:
@@ -175,6 +181,8 @@ Now, we are going to create a provisioned throughput account with more tradition
     1. Record the value of the **URI** field. You will use this **endpoint** value later in this exercise.
 
     1. Record the value of the **PRIMARY KEY** field. You will use this **key** value later in this exercise.
+
+    ![](media/02-keys.png)
 
 ### Review
 

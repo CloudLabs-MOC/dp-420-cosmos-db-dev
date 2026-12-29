@@ -41,10 +41,11 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
     | **Setting** | **Value** |
     | --- | --- |
     | **Subscription** | *Your existing Azure subscription* |
-    | **Resource group** | *DP-420-DeploymentID* |
+    | **Resource group** | *Cosmosdb-DeploymentID* |
     | **Account Name** | *Enter a globally unique name* |
     | **Location** | *Choose any available region* |
-    | **Capacity mode** | *Serverless* |
+    | **Workload Type** | *Learning* |
+    | **Capacity mode** | *Provisioned throughput* |
 
 
     >**Note** : DeploymentID is the a unique id associated to each environment. You can find the value inside the environment details page.
@@ -53,19 +54,7 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
 1. Wait for the deployment task to complete before continuing with this task.
 
-1. Go to the newly created **Azure Cosmos DB** account resource and navigate to the **Data Explorer** pane.
-
-1. In the **Data Explorer** pane, select **New Container**.
-
-1. In the **New Container** popup, enter the following values for each setting, and then select **OK**:
-
-    | **Setting** | **Value** |
-    | --- | --- |
-    | **Database id** | *Create new* &vert; *cosmicworks* |
-    | **Container id** | *products* |
-    | **Partition key** | */categoryId* |
-
-1. Back in the **Data Explorer** pane, expand the **cosmicworks** database node and then observe the **products** container node within the hierarchy.
+1. Go to the newly created **Azure Cosmos DB** account resource.
 
 1. In the resource blade, navigate to the **Keys** pane.
 
@@ -75,18 +64,20 @@ Azure Cosmos DB is a cloud-based NoSQL database service that supports multiple A
 
     1. Record the value of the **PRIMARY KEY** field. You will use this **key** value later in this exercise.
 
+    1. Record the value of the **PRIMARY CONNECTION STRING** field. You will use it to seed the account in the next task.
+
 1. Close your web browser window or tab.
 
 ### Task 2: Seed your Azure Cosmos DB for NoSQL account with sample data
 
-You will use a command-line utility that creates a **cosmicworks** database and a **products** container. The tool will then create a set of items that you will observe using the change feed processor running in your terminal window.
+You will use a command-line utility that creates a **cosmicworks** database and a **products** container. Do not create the database or container yourself; the tool creates them (and sets their throughput) when it runs. The tool will then create a set of items that you will observe using the change feed processor running in your terminal window.
 
 1. In **Visual Studio Code**, open the **Terminal** menu and then select **Split Terminal** to open a new terminal side by side with your existing instance.
 
 1. Install the [cosmicworks][nuget.org/packages/cosmicworks] command-line tool for global use on your machine.
 
     ```
-    dotnet tool install --global cosmicworks
+    dotnet tool install cosmicworks --global --version 2.*
     ```
 
     > **Note:** This command may take a couple of minutes to complete. This command will output the warning message (*Tool 'cosmicworks' is already installed') if you have already installed the latest version of this tool in the past.
@@ -95,16 +86,12 @@ You will use a command-line utility that creates a **cosmicworks** database and 
 
     | **Option** | **Value** |
     | --- | --- |
-    | **--endpoint** | *The endpoint value you copied earlier in this lab* |
-    | **--key** | *The key value you coped earlier in this lab* |
-    | **--datasets** | *product* |
+    | **--connection-string** | *The Primary Connection String value you copied earlier in this lab* |
 
     ```
-    cosmicworks --endpoint <cosmos-endpoint> --key <cosmos-key> --datasets product
+    cosmicworks --connection-string "<CONNECTION_STRING>" --disable-hierarchical-partition-keys
     ```
 
-    > **Note:** For example, if your endpoint is: **https&shy;://dp420.documents.azure.com:443/** and your key is: **fDR2ci9QgkdkvERTQ==**, then the command would be:
-    > ``cosmicworks --endpoint https://dp420.documents.azure.com:443/ --key fDR2ci9QgkdkvERTQ== --datasets product``
 
 1. Wait for the **cosmicworks** command to finish populating the account with a database, container, and items.
 
@@ -136,12 +123,12 @@ Before you modify the indexing policy, first, you will run a few sample SQL quer
 
 1. Delete the contents of the editor area.
 
-1. Create a new SQL query that will return all documents where the **name** is equivalent to **HL Headset**:
+1. Create a new SQL query that will return the name and price of every product:
 
     ```
     SELECT 
         p.name,
-        p.categoryName,
+        p.category.name AS categoryName,
         p.price
     FROM
         products p    
@@ -153,17 +140,17 @@ Before you modify the indexing policy, first, you will run a few sample SQL quer
 
 1. Delete the contents of the editor area.
 
-1. Create a new SQL query that will return all documents where the **name** is equivalent to **HL Headset**:
+1. Create a new SQL query that will return the name and price of every product:
 
     ```
     SELECT 
         p.name,
-        p.categoryName,
+        p.category.name AS categoryName,
         p.price
     FROM
         products p
     ORDER BY
-        p.categoryName DESC
+        p.category.name DESC
     ```
 
 1. Select **Execute Query**.
@@ -183,12 +170,12 @@ Now, you will need to create a composite index if you sort your items using mult
     ```
     SELECT 
         p.name,
-        p.categoryName,
+        p.category.name AS categoryName,
         p.price
     FROM
         products p
     ORDER BY
-        p.categoryName DESC,
+        p.category.name DESC,
         p.price ASC
     ```
 
@@ -196,9 +183,13 @@ Now, you will need to create a composite index if you sort your items using mult
 
 1. The query should fail with the error **The order by query does not have a corresponding composite index that it can be served from**.
 
-1. In the **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node, and then select **Settings**.
+    ![](media/24-order-by-error.png)
 
-1. In the **Settings** tab, navigate to the **Indexing Policy** section.
+1. In the **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node, and then select **Scale & Settings**.
+
+1. In the **Scale & Settings** pane, select the **Indexing Policy** tab.
+
+    ![](media/24-indexing-policy.png)
 
 1. Observe the default indexing policy:
 
@@ -234,7 +225,7 @@ Now, you will need to create a composite index if you sort your items using mult
       "compositeIndexes": [
         [
           {
-            "path": "/categoryName",
+            "path": "/category/name",
             "order": "descending"
           },
           {
@@ -255,12 +246,12 @@ Now, you will need to create a composite index if you sort your items using mult
     ```
     SELECT 
         p.name,
-        p.categoryName,
+        p.category.name AS categoryName,
         p.price
     FROM
         products p
     ORDER BY
-        p.categoryName DESC,
+        p.category.name DESC,
         p.price ASC
     ```
 
@@ -275,12 +266,12 @@ Now, you will need to create a composite index if you sort your items using mult
     ```
     SELECT 
         p.name,
-        p.categoryName,
+        p.category.name AS categoryName,
         p.price
     FROM
         products p
     ORDER BY
-        p.categoryName DESC,
+        p.category.name DESC,
         p.name ASC,
         p.price ASC
     ```
@@ -289,9 +280,9 @@ Now, you will need to create a composite index if you sort your items using mult
 
 1. The query should fail with the error **The order by query does not have a corresponding composite index that it can be served from**.
 
-1. In the **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node, and then select **Settings** again.
+1. In the **Data Explorer**, expand the **cosmicworks** database node, expand the **products** container node, and then select **Scale & Settings** again.
 
-1. In the **Settings** tab, navigate to the **Indexing Policy** section.
+1. In the **Scale & Settings** pane, select the **Indexing Policy** tab.
 
 1. Replace the indexing policy with this modified JSON object and then **Save** the changes:
 
@@ -308,7 +299,7 @@ Now, you will need to create a composite index if you sort your items using mult
       "compositeIndexes": [
         [
           {
-            "path": "/categoryName",
+            "path": "/category/name",
             "order": "descending"
           },
           {
@@ -318,7 +309,7 @@ Now, you will need to create a composite index if you sort your items using mult
         ],
         [
           {
-            "path": "/categoryName",
+            "path": "/category/name",
             "order": "descending"
           },
           {
@@ -343,12 +334,12 @@ Now, you will need to create a composite index if you sort your items using mult
     ```
     SELECT 
         p.name,
-        p.categoryName,
+        p.category.name AS categoryName,
         p.price
     FROM
         products p
     ORDER BY
-        p.categoryName DESC,
+        p.category.name DESC,
         p.name ASC,
         p.price ASC
     ```
