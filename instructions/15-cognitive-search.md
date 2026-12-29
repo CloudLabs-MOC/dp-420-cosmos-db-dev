@@ -152,9 +152,13 @@ Before continuing with this exercise, you must first create a new Foundry IQ (Az
 
     ![06](media/DB53.png)
 
-1. Search for **Foundry IQ (Azure AI Search) (1)**, then select **Create (2)** and choose **Foundry IQ (Azure AI Search) (3)**.
+1. In the Marketplace search box, enter **Foundry IQ (Azure AI Search) (1)** and select the **Foundry IQ (Azure AI Search) (2)** tile.
 
     ![06](media/DB55.png)
+
+1. On the **Foundry IQ (Azure AI Search)** page, leave the default **Subscription** and **Plan**, and then select **Create (3)**.
+
+    ![06](media/DB55-create.png)
 
 1. Enter the following details:
 
