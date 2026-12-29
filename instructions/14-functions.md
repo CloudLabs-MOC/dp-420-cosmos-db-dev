@@ -330,14 +330,14 @@ In this task, you will use a command-line utility that creates a **cosmicworks**
     | **--connection-string** | *The Primary Connection String value you copied earlier in this lab* |
 
     ```
-    cosmicworks --connection-string "<CONNECTION_STRING>" --disable-hierarchical-partition-keys
+    cosmicworks --connection-string "<CONNECTION_STRING>" --number-of-products 500 --number-of-employees 0 --disable-hierarchical-partition-keys
     ```
 
 
 
 
 
-    >**Note:** You may encounter a partition key error while running this command. This typically occurs because the products container already exists with a different partition key configuration.
+    >**Note:** Version 2.x of the tool only creates products when you pass **--number-of-products**, and it creates employees by default, so the command above sets **--number-of-employees 0**. The tool also needs to create the **products** container itself: if it reports **Throughput is not configured** or a partition key error, delete the existing **products** container (leave **productslease** alone) and run the command again. This typically occurs because the products container already exists with a different partition key configuration.
 
     - If you receive this error, you can ignore it. However, to resolve it completely, delete the existing products container and rerun the command. After deleting the container, the command will execute successfully without any errors.
 
