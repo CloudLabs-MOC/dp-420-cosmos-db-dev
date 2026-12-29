@@ -210,27 +210,36 @@ In this task, you'll create an Azure Function app that runs the **.NET 10 (LTS) 
 
 1. Search for **Functions** and select **Function app**, then select **Function App** on the marketplace page and click on **Create**.
 
-1. On the **Select a hosting option** page, select **Flex Consumption** or **App Service** (whichever is available in your region) and then click **Select**.
+1. On the **Select a hosting option** page, select **Flex Consumption** or **App Service** (whichever is available in your region) and then click **Select (2)**. **Flex Consumption (1)** is selected by default.
 
-1. Specify the following settings, leaving all remaining settings to their default values and then select **Review + Create**.
+    ![06](media/14-function-app-hosting.png)
+
+1. Specify the following settings, leaving all remaining settings to their default values and then select **Review + Create (7)**.
 
     | **Setting** | **Value** |
     | :--- | :--- |
-    | **Subscription** | *Your existing Azure subscription* |
-    | **Resource group** | *Select an existing or create a new resource group* |
-    | **Name** | **functionapp-<inject key="DeploymentID" enableCopy="false"/>** |
-    | **Publish** | **Code** |
-    | **Runtime stack** | **.NET** |
-    | **Version** | **10 (LTS), isolated worker model** |
-    | **Region** | *Choose any available region* |
+    | **Subscription** | *Your existing Azure subscription* **(1)** |
+    | **Resource group** | *Select an existing or create a new resource group* **(2)** |
+    | **Function App name** | **functionapp-<inject key="DeploymentID" enableCopy="false"/>** **(3)** |
+    | **Region** | *Choose any available region* **(4)** |
+    | **Runtime stack** | **.NET** **(5)** |
+    | **Version** | **10 (LTS), isolated worker model** **(6)** |
+
+    ![06](media/14-function-app-basics-1.png)
+
+    ![06](media/14-function-app-basics-2.png)
 
     > **Note:** The **in-process** model is no longer offered. Make sure the version you select says **isolated worker model**.
+
+    > **Note:** The **Flex Consumption** plan has no **Publish** setting, so there is nothing to select for it. If you chose **App Service** instead, set **Publish** to **Code**.
 
 1. Then select **Create** and wait for the deployment task to complete before continuing with this task.
 
 1. Select **Go to resource**, to navigate to the newly created **Azure Functions** account resource.
 
 1. Under **Settings (1)**, select **Environment variables (2)**, and then select **+ Add (3)**. Add an application setting named **CosmosDBConnection** with the **Primary Connection String** value you copied in Task 1 as its value, then click **Apply**, and **Apply** and **Confirm** on the next page.
+
+    ![06](media/14-function-app-environment-variables.png)
 
     > **Note:** The Azure Cosmos DB trigger in the function project reads its connection from the **CosmosDBConnection** setting, both locally (in **local.settings.json**) and in Azure.
 
