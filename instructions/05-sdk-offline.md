@@ -21,9 +21,17 @@ In this lab, you will complete the following tasks:
 
 In this task, you will launch the Azure Cosmos DB Emulator, a local tool that simulates the Azure Cosmos DB environment. You'll retrieve the connection string from the emulator. The task involves verifying that the emulator is running and checking the initial state of the Data Explorer.
 
-Your environment should already have the emulator pre-installed. If not, refer to the [installation instructions] [learn.microsoft.com/azure/cosmos-db/local-emulator] to install the Azure Cosmos DB Emulator. Once the emulator has started, you can retrieve the connection string and use it to connect to the emulator using the Azure SDK for .NET or any other SDK of your choice.
+The Azure Cosmos DB Emulator is not pre-installed on the lab VM, so you will install it first with Chocolatey, then start it. Once the emulator has started, you can retrieve the connection string and use it to connect to the emulator using the Azure SDK for .NET or any other SDK of your choice.
 
-1. Search and Start the **Azure Cosmos DB Emulator** from Start Menu of window.
+1. Open **Windows PowerShell** as administrator from the Start menu and install the emulator:
+
+    ```
+    choco install azure-cosmosdb-emulator -y
+    ```
+
+    > **Note:** The installation takes a few minutes. Wait for the command to finish before continuing.
+
+1. Search for **Azure Cosmos DB Emulator** in the Start menu and start it. If it does not appear in the search results, start it from **C:\Program Files\Azure Cosmos DB Emulator\CosmosDB.Emulator.exe**.
 
     ![06](media/DB31.png)
 

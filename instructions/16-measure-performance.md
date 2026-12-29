@@ -48,11 +48,10 @@ If you have not already cloned the lab code repository for **DP-420** to the env
 
     > &#128161; To open a **Git Bash** terminal, on the right hand side of the the terminal menu,click on the pulldown besides the **+** sign and choose *Git Bash*.
 
-1. In the **Git Bash terminal**, run the following commands. The commands open a browser window to connect to the azure portal where you will use the provided lab credentials, run a script that creates a new Azure Cosmos DB account, and then build and start the app you use to populate the database and complete the exercises. *Once the script ask you for the provided credential for the azure account, the build can take 15-20 minutes to finish, so it might be a good time to get some coffee or tea*.
+1. In the **Git Bash terminal**, run the following commands. The commands open a browser window to connect to the azure portal where you will use the provided lab credentials, run a script that creates a new Azure Cosmos DB account, and then build and start the app you use to populate the database and complete the exercises. *Once the script ask you for the provided credential for the azure account, the data load can take 10-15 minutes to finish, so it might be a good time to get some coffee or tea*.
 
     ```
     az login
-    cd 16-measure-performance
     bash init.sh
     dotnet add package Microsoft.Azure.Cosmos --version 3.65.0
     dotnet build
@@ -64,11 +63,11 @@ If you have not already cloned the lab code repository for **DP-420** to the env
 
 ## Measure performance of entities in separate containers
 
-In Database-v1, data is stored in individual containers. In that database, run queries to get the customer, customer address, and customer password. Review the request charge for each of those queries.
+In database-v1, data is stored in individual containers. In that database, run queries to get the customer, customer address, and customer password. Review the request charge for each of those queries.
 
 ### Task 2: Query for customer entity
 
-In Database-v1, run a query to get the customer entity and review the request charge.
+In database-v1, run a query to get the customer entity and review the request charge.
 
 1. In a new web browser window or tab, navigate to the Azure portal (``portal.azure.com``).
 
@@ -77,8 +76,8 @@ In Database-v1, run a query to get the customer entity and review the request ch
 1. On the Azure portal menu, or from the **Home** page, select **Azure Cosmos DB**.
 1. Select the Azure Cosmos DB account with the name that starts with **cosmicworks**.
 1. Select **Data Explorer** on the left side.
-1. Expand **Database-v1**.
-1. Select the **Customer** container.
+1. Expand **database-v1**.
+1. Select the **customer** container.
 1. At the top of the screen, select **New SQL Query**.
 1. Copy and paste the following SQL text and then select **Execute Query**.
 
@@ -94,7 +93,7 @@ In Database-v1, run a query to get the customer entity and review the request ch
 
 Run a query to get the customer address entity and review the request charge.
 
-1. Select the **CustomerAddress** container.
+1. Select the **customerAddress** container.
 1. At the top of the screen, select **New SQL Query**.
 1. Copy and paste the following SQL text and then select **Execute Query**.
 
@@ -110,7 +109,7 @@ Run a query to get the customer address entity and review the request charge.
 
 Run a query to get the customer password entity and review the request charge.
 
-1. Select the **CustomerPassword** container.
+1. Select the **customerPassword** container.
 1. At the top of the screen, select **New SQL Query**.
 1. Copy and paste the following SQL text and then select **Execute Query**.
 
@@ -137,8 +136,8 @@ Now that we've run all of our queries, let's add up all of the Request Unit cost
 
 Now we're going to query for the same information but with the entities embedded in a single document.
 
-1. Select the **Database-v2** database.
-1. Select the **Customer** container.
+1. Select the **database-v2** database.
+1. Select the **customer** container.
 1. Run the following query. 
 
     ```
