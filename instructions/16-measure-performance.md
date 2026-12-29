@@ -146,7 +146,7 @@ Now we're going to query for the same information but with the entities embedded
 
 1. Observe that the data coming back is now a hierarchy of customer, address, and password data.
 
-    ![Screenshot that shows the query results for customer in the database.](media/17-customer-query-v2-1.png)
+    ![Screenshot that shows the query stats for customer query in database-v2.](media/17-customer-query-v2-1.png)
 
 1. Select **Query Stats**. Note the request charge of 2.83, versus the 8.49 RU/s for the three queries that you ran earlier.
 
