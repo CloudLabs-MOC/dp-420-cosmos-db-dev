@@ -247,31 +247,40 @@ You will create an indexer that indexes a subset of data in a specific Azure Cos
 
     ![06](media/CDB11.png)
 
+1. The wizard leaves most field attributes cleared, and the queries in Task 5 need them. For each of the fields below, click the ellipsis (**...**), select **Configure field**, select the listed attributes, and click **Save**.
+
+    | Field | Attributes to select |
+    |----------|----------|
+    | **name** | **Retrievable**, **Searchable** |
+    | **price** | **Retrievable**, **Filterable**, **Sortable**, **Facetable** |
+
+    > **Note:** The **categoryId** field keeps only **Key** and **Retrievable**, as set in the previous step.
+
 1. Review the index field mappings to ensure the **id**, **name**, **price**, and **categoryid** fields are configured as shown, and then click **Next**.
 
     ![06](media/CDB15.png)
 
-1. On the **Advanced settings** page, verify that the indexing **Schedule (1)** is set to **Hourly**, and then click **Next (2)**.
+1. On the **Advanced settings** page, select **Hourly** from the **Schedule (1)** list (the default is **Once**), and then click **Next (2)**.
 
     ![06](media/CDB9.png)
 
-1. On the **Review and create** page, review the configuration settings and click **Create** to create the data source, indexer, and search index.
+1. On the **Review and create** page, change **Objects name prefix** to **products**, review the configuration settings, and click **Create** to create the data source, indexer, and search index.
 
     ![06](media/CDB10.png)
 
-1. In the **Create succeeded** confirmation dialog, click **Go to Search explorer** to open the search index and begin exploring the indexed data.
+1. In the **Create succeeded** confirmation dialog, click **Close** (or **Go to Search explorer** to open the new index directly).
 
     ![06](media/CDB16.png)
 
 1. From the **AI Search** resource blade, from the left navigation menu, select the **Indexers (1)** under **Search Management** tab to observe the result of your first indexing operation.
 
-1. Wait for the **products-cosmosdb-indexer** indexer to have a status of **Success (2)** before continuing with this task.
+1. Wait for the **products-indexer** indexer to have a status of **Success (2)** before continuing with this task.
 
     >**Note:** You may need to use the **Refresh** option to update the blade if it does not update automatically.
 
     ![06](media/M10E1T4S14.png)
 
-1. Navigate to the **Indexes** tab under **Search Management** in the left navigation pane and then select the **products-index** index.
+1. Navigate to the **Indexes** tab under **Search Management** in the left navigation pane and then select the **products** index.
 
 > **Congratulations** on completing the task! Now, it's time to validate it. Here are the steps:
 > - Hit the Validate button for the corresponding task. If you receive a success message, you can proceed to the next task. 
@@ -288,7 +297,7 @@ Now that your materialized view of the Azure Cosmos DB for NoSQL data is in the 
 
 1. In the **Search explorer** tab, select the **View** pulldown and then select the **JSON view**.
 
-1. Notice in the **JSON query editor** the syntax of the default JSON search query that returns all possible results using a **\*** (wildcard) operator.
+1. The **JSON query editor** opens with a sample semantic query. Replace its entire contents with the following query, which returns all possible results using a **\*** (wildcard) operator.
 
     ```json
     {
