@@ -266,6 +266,8 @@ Now that the Azure Cosmos DB for NoSQL resources are in place, you will create a
 
 1.  Scroll down and select **Preview data (2)** to test the query's validity. Select **Next (3)** to move to the **Destination** step of the wizard.
 
+    >**Note:** In the current Data Factory Studio, **Preview data** can return *Collection newQuery0 does not exists*. This is expected for a custom query and you can ignore it; it is corrected after the wizard completes.
+
     ![06](media/New-image28.png)
    
 1. In the **Destination** step of the wizard, in the **Destination type** list, select **Azure Cosmos DB for NoSQL (1)** and in the **Connection** list, select **CosmosSqlConn (2)** then in **Custom query** choose **flatproducts (3)** and then select **Next (4)** to move to the **Settings** step of the wizard.
@@ -274,17 +276,21 @@ Now that the Azure Cosmos DB for NoSQL resources are in place, you will create a
 
    >**Note:** It will take a minute to appear.
 
-1. In the **Settings** step of the wizard, in the **Task name** field, enter **`FlattenAndMoveData` (1)**.And then select **Next (2)**
+1. In the **Settings** step of the wizard, in the **Task name** field, enter **`FlattenAndMoveData` (1)**, leave the remaining fields at their defaults, and then select **Next (2)** to move to the **Summary** step.
 
     ![06](media/New-image30.png)
 
-1. Leave all remaining fields to their default blank values and then select **Next** to move to the final step of the wizard.
-
-    ![06](media/New-image31.png)
-
-1. Review the **Summary** of the steps you have selected in the wizard and then select **Finish**.
+1. Review the **Summary** of the steps you have selected in the wizard and then select **Next** to deploy the pipeline. Wait for **Deployment complete**, and then select **Finish**.
 
     ![06](media/New-image32.png)
+
+1. In the left navigation of Data Factory Studio, select **Author (1)**, expand **Datasets (2)** and select **SourceDataset_xxx (3)**.
+
+1. On the **Connection** tab, notice that the **Container** is set to **newQuery0**. Replace it with **products (1)**, and then select **Publish all (2)** and **Publish (3)**.
+
+    >**Note:** The wizard saves a placeholder container name when a custom query is used. Without this change the pipeline fails with the error *Collection newQuery0 does not exists in Database cosmicworks*.
+
+1. Select **Monitor (1)** in the left navigation, select **Pipeline runs**, select the failed **FlattenAndMoveData** run **(2)**, select **Rerun (3)** and confirm with **OK**. Select **Refresh** until the **Status** shows **Succeeded**.
 
 1. Close your web browser window or tab.
 
