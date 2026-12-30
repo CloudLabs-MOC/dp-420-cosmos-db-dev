@@ -70,6 +70,10 @@ To accompany the products container, you will create a **flatproducts** containe
 
     ![06](media/L2E1T1S10.png)
 
+1. In the **Azure Cosmos DB account** pane, select **Account Throughput** under **Settings**, scroll to **Total throughput limit setting**, select **No limit, allow the account's total throughput to be provisioned to any amount**, and then select **Save**.
+
+    > **Note:** An account created with the **Learning** workload type is limited to 1,000 RU/s in total. Without this change the seed command in the next steps fails with the error *Your account is currently configured with a total throughput limit of 1000 RU/s*, because it creates the products container at 4,000 RU/s.
+
 1. Keep the browser tab open, as we will return to it later.
 
 1. On the LabVM select the **Visual Studio Code** shortcut.
